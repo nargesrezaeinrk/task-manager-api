@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from apps.tasks.models import Task
+from apps.tasks.models import Task, Label
 
 
 @admin.register(Task)
@@ -28,3 +28,14 @@ class TaskAdmin(admin.ModelAdmin):
     )
 
     ordering = ("-created_at",)
+
+
+@admin.register(Label)
+class LabelAdmin(admin.ModelAdmin):
+    list_display = ("name", "owner")
+
+    search_fields = (
+        "name",
+        "owner__username",
+        "owner__email",
+    )

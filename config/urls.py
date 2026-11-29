@@ -3,6 +3,11 @@ from django.urls import include, path
 from django.conf import settings
 from django.conf.urls.static import static
 
+from apps.users.forms import EmailAdminAuthenticationForm
+
+admin.site.login_form = EmailAdminAuthenticationForm
+
+
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/auth/", include("apps.users.auth.urls")),
