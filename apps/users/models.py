@@ -25,6 +25,7 @@ class User(AbstractUser):
     
     mantra = models.TextField(
         blank=True,
+        default="",
         max_length=300,
     )
 
