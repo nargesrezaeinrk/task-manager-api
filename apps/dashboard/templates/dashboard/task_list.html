@@ -150,7 +150,19 @@
                                     </button>
                                 </form>
                             {% else %}
-                                <span class="completed-label">✓ Completed</span>
+                                    <span class="completed-label">✓ Completed</span>
+
+                                    {% if task.previous_status %}
+                                    <form method="POST" action="{% url 'undo-complete-task' task.pk %}">
+                                        {% csrf_token %}
+                                        <button type="submit"
+                                                class="undo-button"
+                                                title="Undo completion"
+                                                aria-label="Undo completion">
+                                            ↶
+                                        </button>
+                                    </form>
+                                    {% endif %}
                             {% endif %}
 
                         </div>

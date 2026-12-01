@@ -1,5 +1,3 @@
-from dataclasses import fields
-from email.policy import default
 from django.db import models
 from django.conf import settings
 
@@ -36,6 +34,13 @@ class Task(models.Model):
         default=Status.TODO,
     )
     
+    previous_status = models.CharField(
+        max_length=20,
+        choices=Status.choices,
+        null=True,
+        blank=True,
+    )
+
     priority = models.CharField(
         max_length=10,
         choices=Priority.choices,

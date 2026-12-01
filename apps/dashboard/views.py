@@ -296,14 +296,42 @@ def complete_task(request, pk):
         owner = request.user,
     )
     
-    task.status = Task.Status.COMPLETED
-    task.save(update_fields=["status", "updated_at"])
+    if task.status != Task.Status.COMPLETED:
+        task.previous_status = task.status
+        task.status = Task.Status.COMPLETED
+        task.save(update_fields=["status", "previous_status", "updated_at"])
         
-    messages.success(
-        request,
-        "Task marked as completed.",    
-    )
+        messages.success(
+            request,
+            "Task marked as completed.",    
+        )
+        
     return redirect("task-list")
+
+
+@login_required
+@require_POST
+def undo_complete_task(request, pk):
+    task = get_object_or_404(
+        Task,
+        pk=pk,
+        owner=request.user,
+    )
+
+    if (
+        task.status == Task.Status.COMPLETED
+        and task.previous_status is not None
+    ):
+        task.status = task.previous_status
+        task.previous_status = None
+        task.save(update_fields=["status", "previous_status", "updated_at"])
+
+        messages.success(
+            request,
+            "Task completion undone.",
+        )
+        
+    return redirect('task-list')
 
 
 @login_required
