@@ -26,7 +26,7 @@ body {
     margin: 0;
     font-family: "Plus Jakarta Sans", serif;
     background-color: #F8F9FC;
-    color: #333;
+    color: #000000;
     font-weight: 400;
 }
 
@@ -492,6 +492,7 @@ main {
 .task-main {
     flex: 1;
     min-width: 0;
+    margin-left: 250px;
     padding: 28px 36px 40px;
 }
 
