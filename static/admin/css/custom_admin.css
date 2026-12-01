@@ -1,0 +1,687 @@
+﻿/* =========================================
+   VEYSA DJANGO ADMIN — DENIM MIST & BLUE
+   Main palette:
+   Denim Mist       #8FAED8
+   Porcelain        #F8F9FC
+   Icy White        #F5F8FF
+   Pale Blue        #EAF2FF
+   Hover Blue       #CFE2FF
+   Primary Blue     #6D9EF5
+   Coral            #E98565
+========================================= */
+
+
+/* =========================================
+   1. DJANGO ADMIN COLOR VARIABLES
+========================================= */
+
+:root {
+    --primary: #6D9EF5;
+    --primary-hover: #5489E8;
+    --primary-light: #EAF2FF;
+    --primary-soft: #F5F8FF;
+    --primary-heading: #8FAED8;
+    --primary-heading-hover: #CFE2FF;
+    --accent: #E98565;
+    --body-bg: #F8F9FC;
+    --body-fg: #000000;
+    --surface: #FFFFFF;
+    --surface-soft: #F5F8FF;
+    --secondary: #DCE3EC;
+    --header-bg: #8FAED8;
+    --header-color: #000000;
+    --breadcrumbs-bg: #DCE3EC;
+    --breadcrumbs-fg: #000000;
+    --link-fg: #000000;
+    --link-hover-color: #000000;
+    --link-selected-fg: #000000;
+    --hairline-color: #E4E9F0;
+    --border-color: #E4E9F0;
+    --button-bg: #6D9EF5;
+    --default-button-bg: #6D9EF5;
+    --close-button-bg: #E98565;
+}
+
+
+/* =========================================
+   2. GLOBAL TEXT AND PAGE BACKGROUND
+========================================= */
+
+body {
+    background-color: #F8F9FC !important;
+    color: #000000 !important;
+}
+
+    body,
+    body * {
+        color: #000000 !important;
+    }
+
+input::placeholder,
+textarea::placeholder {
+    color: #000000 !important;
+    opacity: 1;
+}
+
+#content,
+#content-main {
+    background-color: transparent;
+}
+
+
+/* =========================================
+   3. HEADER / TOP NAVIGATION
+========================================= */
+
+#header {
+    background-color: #8FAED8 !important;
+    color: #000000 !important;
+}
+
+    #header a,
+    #header a:link,
+    #header a:visited,
+    #header a:hover {
+        color: #000000 !important;
+        text-decoration: none !important;
+    }
+
+
+/* =========================================
+   4. BREADCRUMBS
+========================================= */
+
+div.breadcrumbs {
+    background-color: #DCE3EC !important;
+    color: #000000 !important;
+}
+
+    div.breadcrumbs a,
+    div.breadcrumbs a:link,
+    div.breadcrumbs a:visited,
+    div.breadcrumbs a:hover {
+        color: #000000 !important;
+        text-decoration: none !important;
+    }
+
+
+/* =========================================
+   5. SIDEBAR
+========================================= */
+
+#nav-sidebar {
+    background-color: #F5F8FF !important;
+    border-right: 1px solid #E4E9F0;
+    padding: 12px 10px;
+    box-sizing: border-box;
+}
+
+    #nav-sidebar a,
+    #nav-sidebar a:link,
+    #nav-sidebar a:visited {
+        color: #000000 !important;
+        text-decoration: none !important;
+    }
+
+        #nav-sidebar a:hover {
+            background-color: transparent !important;
+            color: #6685AD !important;
+            text-decoration: none !important;
+        }
+
+    #nav-sidebar .current-model,
+    #nav-sidebar .current-model a {
+        background-color: transparent !important;
+        color: #000000 !important;
+        text-decoration: none !important;
+    }
+
+    #nav-sidebar .module {
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        margin-bottom: 12px;
+    }
+
+
+        /* =========================================
+   6. APP SECTION HEADINGS
+   Used on the admin index and in app sections.
+   This also fixes the gray Authentication and
+   Authorization heading and removes its underline.
+========================================= */
+
+        #nav-sidebar .module caption,
+        #nav-sidebar .module caption a,
+        #content-main .module caption,
+        #content-main .module caption a,
+        #content-main .module caption a.section,
+        #content-main .app-auth .module caption,
+        #content-main .app-auth .module caption a {
+            background-color: #8FAED8 !important;
+            color: #000000 !important;
+            text-decoration: none !important;
+            border-radius: 6px !important;
+        }
+
+            #nav-sidebar .module caption a,
+            #content-main .module caption a {
+                display: block;
+            }
+
+                #nav-sidebar .module caption a:hover,
+                #content-main .module caption a:hover {
+                    color: #54749C !important;
+                    text-decoration: none !important;
+                }
+
+                /* Keep app heading links the same weight in every link state. */
+                #nav-sidebar .module caption a:link,
+                #nav-sidebar .module caption a:visited,
+                #nav-sidebar .module caption a:hover,
+                #nav-sidebar .module caption a:focus,
+                #content-main .module caption a:link,
+                #content-main .module caption a:visited,
+                #content-main .module caption a:hover,
+                #content-main .module caption a:focus {
+                    font-weight: normal !important;
+                }
+
+
+/* =========================================
+   7. ADMIN INDEX — MODEL ROW COLORS
+   Keep the existing alternating row choices.
+========================================= */
+
+/* White rows */
+.app-planner .model-weeklyplanner th,
+.app-planner .model-weeklyplanner td,
+.app-tasks .model-task th,
+.app-tasks .model-task td,
+.app-token_blacklist .model-outstandingtoken th,
+.app-token_blacklist .model-outstandingtoken td {
+    background-color: #FFFFFF !important;
+}
+
+/* Very light blue rows */
+.app-users .model-user th,
+.app-users .model-user td,
+.app-planner .model-plannercell th,
+.app-planner .model-plannercell td,
+.app-tasks .model-label th,
+.app-tasks .model-label td,
+.app-token_blacklist .model-blacklistedtoken th,
+.app-token_blacklist .model-blacklistedtoken td {
+    background-color: #F5F8FF !important;
+}
+
+
+/* =========================================
+   8. CONTENT PANELS
+========================================= */
+
+.module,
+.inline-group,
+#changelist,
+fieldset.module {
+    background-color: #FFFFFF;
+    border: 1px solid #E4E9F0;
+    border-radius: 10px;
+}
+
+    .module h2,
+    .inline-group h2,
+    fieldset.module h2 {
+        background-color: #EAF2FF !important;
+        color: #000000 !important;
+        border-radius: 6px;
+    }
+
+
+    /* =========================================
+   9. CHANGE LIST TABLE HEADERS
+========================================= */
+
+    #changelist table thead th {
+        background-color: #EAF2FF !important;
+        color: #000000 !important;
+    }
+
+        #changelist table thead th:hover,
+        #changelist table thead th:hover a {
+            background-color: #CFE2FF !important;
+            color: #000000 !important;
+        }
+
+
+    /* =========================================
+   10. CHANGE LIST TABLE ROWS
+========================================= */
+
+    #changelist table tbody tr:nth-child(odd),
+    #changelist table tbody tr:nth-child(odd) td,
+    #changelist table tbody tr:nth-child(odd) th {
+        background-color: #FFFFFF !important;
+    }
+
+    #changelist table tbody tr:nth-child(even),
+    #changelist table tbody tr:nth-child(even) td,
+    #changelist table tbody tr:nth-child(even) th {
+        background-color: #F5F8FF !important;
+    }
+
+    #changelist table tbody tr:hover,
+    #changelist table tbody tr:hover td,
+    #changelist table tbody tr:hover th {
+        background-color: #EAF2FF !important;
+    }
+
+
+/* =========================================
+   11. FILTER PANEL
+========================================= */
+
+#changelist-filter {
+    background-color: #FFFFFF !important;
+    border: 1px solid #E4E9F0;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+    #changelist-filter h2 {
+        background-color: #C7D9F2 !important;
+        color: #000000 !important;
+        border-radius: 6px;
+    }
+
+    #changelist-filter ul,
+    #changelist-filter li,
+    #changelist-filter details,
+    #changelist-filter summary {
+        background-color: #FFFFFF !important;
+    }
+
+        #changelist-filter li.selected {
+            background-color: #F5F8FF !important;
+        }
+
+    #changelist-filter a:hover {
+        background-color: #EAF2FF !important;
+        color: #000000 !important;
+    }
+
+
+/* =========================================
+   12. SEARCH BAR AND ACTION TOOLBAR
+========================================= */
+
+#toolbar,
+#changelist .actions {
+    background-color: #FFFFFF !important;
+    border-color: #E4E9F0 !important;
+}
+
+
+    /* =========================================
+   13. BUTTONS
+========================================= */
+
+    .button,
+    input[type="submit"],
+    input[type="button"],
+    .submit-row input,
+    a.button,
+    .object-tools a,
+    #changelist-search input[type="submit"],
+    #changelist .actions button {
+        background-color: #6D9EF5 !important;
+        border: 1px solid #6D9EF5 !important;
+        color: #000000 !important;
+        border-radius: 7px;
+        text-decoration: none !important;
+        transition: background-color 0.2s ease;
+    }
+
+        .button:hover,
+        input[type="submit"]:hover,
+        input[type="button"]:hover,
+        .submit-row input:hover,
+        a.button:hover,
+        .object-tools a:hover,
+        #changelist-search input[type="submit"]:hover,
+        #changelist .actions button:hover {
+            background-color: #5489E8 !important;
+            border-color: #5489E8 !important;
+            color: #000000 !important;
+        }
+
+
+/* =========================================
+   14. FORM FIELDS
+========================================= */
+
+input,
+textarea,
+select {
+    background-color: #FFFFFF;
+    border: 1px solid #E4E9F0;
+    border-radius: 6px;
+    color: #000000 !important;
+}
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+        border-color: #3478F6;
+        outline: 2px solid #EAF2FF;
+        outline-offset: 1px;
+    }
+
+
+/* =========================================
+   15. FORM ROWS AND FIELDSETS
+========================================= */
+
+.form-row,
+fieldset,
+fieldset.module {
+    border-color: #E4E9F0;
+}
+
+    .form-row.selected,
+    fieldset .form-row.selected {
+        background-color: #F5F8FF !important;
+    }
+
+.aligned label {
+    color: #000000 !important;
+    font-weight: normal !important;
+}
+
+
+/* =========================================
+   16. SELECT-BOX WIDGET
+   Used by Django's many-to-many selection widget.
+========================================= */
+
+.selector,
+.selector .selector-available,
+.selector .selector-chosen {
+    background-color: #FFFFFF !important;
+    border-color: #E4E9F0 !important;
+}
+
+    .selector h2,
+    .selector .selector-available h2,
+    .selector .selector-chosen h2 {
+        background-color: #EAF2FF !important;
+        color: #000000 !important;
+    }
+
+    .selector select {
+        background-color: #FFFFFF !important;
+    }
+
+    .selector .selector-chosen {
+        background-color: #F5F8FF !important;
+    }
+
+        .selector .selector-available a,
+        .selector .selector-chosen a {
+            color: #000000 !important;
+        }
+
+
+/* =========================================
+   17. OBJECT TOOLS
+========================================= */
+
+.object-tools a {
+    background-color: #6D9EF5 !important;
+    color: #000000 !important;
+    border-radius: 7px;
+    text-decoration: none !important;
+}
+
+    .object-tools a:hover {
+        background-color: #5489E8 !important;
+        color: #000000 !important;
+    }
+
+
+/* =========================================
+   18. DELETE ACTIONS
+========================================= */
+
+.deletelink,
+.submit-row .deletelink {
+    background-color: #E98565 !important;
+    border-color: #E98565 !important;
+    color: #000000 !important;
+}
+
+    .deletelink:hover,
+    .submit-row .deletelink:hover {
+        background-color: #D97555 !important;
+        border-color: #D97555 !important;
+    }
+
+
+/* =========================================
+   19. WARNINGS AND NOTIFICATIONS
+========================================= */
+
+.messagelist li.warning,
+.messagelist .warning,
+.warning {
+    background-color: #EAF2FF !important;
+}
+
+.messagelist li.info,
+.messagelist li.success {
+    background-color: #F5F8FF !important;
+}
+
+.messagelist li,
+.messagelist {
+    border-radius: 7px;
+}
+
+
+/* =========================================
+   20. DATE PICKER / CALENDAR
+========================================= */
+
+.calendar td.today,
+.calendar td.today a,
+.calendar td.selected,
+.calendar td.selected a {
+    background-color: #EAF2FF !important;
+}
+
+.calendar td a:hover {
+    background-color: #CFE2FF !important;
+}
+
+.calendar caption,
+.calendarbox h2 {
+    background-color: #EAF2FF !important;
+    color: #000000 !important;
+}
+
+
+/* =========================================
+   21. PAGINATION
+========================================= */
+
+.paginator {
+    background-color: transparent !important;
+    border-color: #E4E9F0 !important;
+}
+
+    .paginator a,
+    .paginator a:link,
+    .paginator a:visited {
+        color: #000000 !important;
+        text-decoration: none !important;
+    }
+
+        .paginator a:hover {
+            background-color: #CFE2FF !important;
+            text-decoration: none !important;
+        }
+
+
+/* =========================================
+   22. LINKS
+   Keep links black and remove default underlines.
+   App-heading links are also explicitly styled above.
+========================================= */
+
+a,
+a:link,
+a:visited,
+a:hover {
+    color: #000000 !important;
+}
+
+a {
+    text-decoration: none;
+}
+
+    a:hover {
+        text-decoration: none;
+    }
+
+
+/* =========================================
+   23. LOGIN PAGE
+========================================= */
+
+body.login {
+    background-color: #F8F9FC !important;
+}
+
+    body.login #container {
+        background-color: #FFFFFF !important;
+        border: 1px solid #E4E9F0;
+        border-radius: 12px;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    body.login #content {
+        background-color: #FFFFFF !important;
+    }
+
+    body.login #content-main {
+        background-color: #FFFFFF !important;
+    }
+
+    body.login #login-form {
+        background-color: #FFFFFF !important;
+    }
+
+    body.login .form-row {
+        background-color: #FFFFFF !important;
+    }
+
+    body.login .submit-row {
+        background-color: transparent !important;
+    }
+
+    body.login input[type="submit"] {
+        background-color: #6D9EF5 !important;
+        border-color: #6D9EF5 !important;
+        color: #000000 !important;
+        border-radius: 7px;
+    }
+
+        body.login input[type="submit"]:hover {
+            background-color: #5489E8 !important;
+            border-color: #5489E8 !important;
+        }
+
+
+/* =========================================
+   24. DELETE CONFIRMATION AND OTHER
+       CONFIRMATION PAGES
+========================================= */
+
+.delete-confirmation #content,
+.delete-confirmation #content-main,
+body.delete-confirmation #content {
+    background-color: transparent !important;
+}
+
+.delete-confirmation .module,
+.delete-confirmation .submit-row {
+    background-color: #FFFFFF !important;
+    border-color: #E4E9F0 !important;
+    border-radius: 10px;
+}
+
+.delete-confirmation ul,
+.delete-confirmation li {
+    background-color: #F5F8FF !important;
+}
+
+
+/* =========================================
+   25. SIDEBAR SPACING
+========================================= */
+
+#nav-sidebar {
+    padding: 12px 10px;
+    box-sizing: border-box;
+}
+
+    #nav-sidebar .module {
+        margin-bottom: 12px;
+    }
+
+
+/* =========================================
+   SAVE BUTTONS — DIFFERENTIATED STYLES
+========================================= */
+
+/* Keep all three buttons consistent in typography */
+.submit-row input {
+    font-size: 0.8125rem !important;
+    font-weight: 600 !important;
+}
+
+/* Main Save button */
+.submit-row input.default {
+    background-color: #6D9EF5 !important;
+    border-color: #6D9EF5 !important;
+}
+
+/* Save and continue editing */
+.submit-row input[name="_continue"] {
+    background-color: #8FAED8 !important;
+    border-color: #8FAED8 !important;
+}
+
+/* Save and add another */
+.submit-row input[name="_addanother"] {
+    background-color: #CFE2FF !important;
+    border-color: #CFE2FF !important;
+}
+
+    /* Hover states */
+    .submit-row input.default:hover {
+        background-color: #5489E8 !important;
+        border-color: #5489E8 !important;
+    }
+
+    .submit-row input[name="_continue"]:hover {
+        background-color: #789AC6 !important;
+        border-color: #789AC6 !important;
+    }
+
+    .submit-row input[name="_addanother"]:hover {
+        background-color: #B8D2F5 !important;
+        border-color: #B8D2F5 !important;
+    }
