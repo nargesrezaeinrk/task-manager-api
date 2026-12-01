@@ -88,26 +88,47 @@
 /* Navigation icons */
 
 .sidebar-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 25px;
-    height: 25px;
+    display: block;
+    width: 20px;
+    height: 20px;
     flex-shrink: 0;
-    border-radius: 7px;
-    color: #52789F;
-    font-size: 18px;
-    line-height: 1;
+    background-color: currentColor;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
 }
 
-.sidebar-nav a:hover .sidebar-icon,
-.sidebar-nav a.active .sidebar-icon {
-    color: #407ADD;
+.dashboard-icon {
+    mask-image: url("/static/icons/layout-dashboard.svg");
+    -webkit-mask-image: url("/static/icons/layout-dashboard.svg");
 }
 
-.sidebar-create-icon {
-    color: #DD88C1;
-    font-size: 22px;
+.tasks-icon {
+    mask-image: url("/static/icons/list-checks.svg");
+    -webkit-mask-image: url("/static/icons/list-checks.svg");
+}
+
+.create-icon {
+    mask-image: url("/static/icons/plus.svg");
+    -webkit-mask-image: url("/static/icons/plus.svg");
+}
+
+.profile-icon {
+    mask-image: url("/static/icons/user-round.svg");
+    -webkit-mask-image: url("/static/icons/user-round.svg");
+}
+
+.help-icon {
+    mask-image: url("/static/icons/headphones.svg");
+    -webkit-mask-image: url("/static/icons/headphones.svg");
+}
+
+.settings-icon {
+    mask-image: url("/static/icons/settings.svg");
+    -webkit-mask-image: url("/static/icons/settings.svg");
 }
 
 /* Bottom navigation */

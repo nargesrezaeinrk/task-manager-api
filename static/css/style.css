@@ -519,7 +519,6 @@ main {
     background-color: #FFFFFF;
     color: #52789F;
     font-family: inherit;
-    font-size: 21px;
     cursor: pointer;
     transition: background-color 0.2s, border-color 0.2s;
 }
@@ -527,6 +526,17 @@ main {
 .notification-button:hover {
     background-color: #E8EEF5;
     border-color: #D1DCE8;
+}
+
+/* Notification icon */
+
+.notification-icon {
+    display: block;
+    width: 20px;
+    height: 20px;
+    background-color: currentColor;
+    mask: url("/static/icons/bell.svg") no-repeat center / contain;
+    -webkit-mask: url("/static/icons/bell.svg") no-repeat center / contain;
 }
 
 .task-profile {
