@@ -4,6 +4,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.contrib.auth import update_session_auth_hash
+from django.views.decorators.http import require_POST
 
 from apps.dashboard.forms import (
     ChangePasswordForm,
@@ -287,6 +288,7 @@ def change_password(request):
 
 
 @login_required
+@require_POST
 def complete_task(request, pk):
     task = get_object_or_404(
         Task,
@@ -294,21 +296,15 @@ def complete_task(request, pk):
         owner = request.user,
     )
     
-    if request.method=="POST":
-        task.status = Task.Status.COMPLETED
-        task.save(update_fields=["status", "updated_at"])
+    task.status = Task.Status.COMPLETED
+    task.save(update_fields=["status", "updated_at"])
         
-        messages.success(
-            request,
-            "Task marked as completed.",    
-        )
-        return redirect("task-detail",pk=task.pk)
-
-    return render(
+    messages.success(
         request,
-        "dashboard/complete_task.html",
-        {"task": task}
+        "Task marked as completed.",    
     )
+    return redirect("task-list")
+
 
 @login_required
 def task_list(request):
