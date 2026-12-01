@@ -1,51 +1,126 @@
-{% extends "dashboard/base.html" %}
+﻿{% extends "dashboard/base.html" %}
 
 {% block title %}
-    Profile | Task Manager
+    Profile | Veysa
 {% endblock %}
+
+{% block navigation %}{% endblock %}
 
 {% block content %}
 
-    <div class="profile-container">
+<div class="task-page">
 
-        <div class="profile-card">
+    {% include "dashboard/components/sidebar.html" %}
 
-            <div class="profile-header">
-                <h1>My Profile</h1>
-                <p>Manage your profile information.</p>
-            </div>
+    <div class="task-main">
 
-            <div class="profile-avatar">
-                {% if user.avatar %}
-                <img src="{{ user.avatar.url }}" alt="Profile picture">
+        <!-- Top bar -->
+        <div class="task-topbar">
+            <button type="button" class="notification-button"
+                    aria-label="Notifications">
+                ♧
+            </button>
+
+            <a href="{% url 'profile' %}" class="task-profile">
+                {% if request.user.avatar %}
+                <img src="{{ request.user.avatar.url }}" alt="Profile picture">
                 {% else %}
-                <div class="profile-avatar-placeholder">
-                    No profile picture
-                </div>
+                <span class="profile-placeholder">
+                    {{ request.user.username|first|upper }}
+                </span>
                 {% endif %}
-            </div>
+            </a>
+        </div>
 
-            <form method="post" enctype="multipart/form-data">
-                {% csrf_token %}
-                {{ form.as_p }}
-                <button type="submit" class="primary-button">
-                    Save Changes
-                </button>
-            </form>
+        <!-- Page heading -->
+        <div class="profile-page-header">
+            <h1>My Profile</h1>
+            <p>Manage your personal information and account settings.</p>
+        </div>
 
-            <div class="profile-footer">
-                <a href="{% url 'change-password' %}" class="secondary-button">
-                    Change Password
-                </a>
-            </div>
+        <div class="profile-container">
 
-            <form method="post" action="{% url 'logout' %}">
-                {% csrf_token %}
-                <button type="submit">Logout</button>
-            </form>
+            <section class="profile-card">
+
+                <!-- Profile introduction -->
+                <div class="profile-card-header">
+                    <div>
+                        <h2>Personal Information</h2>
+                        <p>Update your profile details and picture.</p>
+                    </div>
+                </div>
+
+                <!-- Avatar -->
+                <div class="profile-avatar-section">
+
+                    <div class="profile-avatar">
+                        {% if user.avatar %}
+                        <img src="{{ user.avatar.url }}" alt="Profile picture">
+                        {% else %}
+                        <div class="profile-avatar-placeholder">
+                            {{ user.username|first|upper }}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="profile-avatar-text">
+                        <h3>{{ user.username }}</h3>
+                        <p>{{ user.email }}</p>
+                    </div>
+
+                </div>
+
+                <!-- Profile form -->
+                <form method="post" enctype="multipart/form-data"
+                      class="profile-form">
+                    {% csrf_token %}
+
+                    {{ form.as_p }}
+
+                    <div class="profile-form-actions">
+                        <button type="submit" class="create-task-button">
+                            Save Changes
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Account settings -->
+                <div class="profile-footer">
+
+                    <div class="profile-setting-info">
+                        <h3>Password</h3>
+                        <p>Change your account password.</p>
+                    </div>
+
+                    <a href="{% url 'change-password' %}"
+                       class="profile-secondary-button">
+                        Change Password
+                    </a>
+
+                </div>
+
+                <!-- Logout -->
+                <div class="profile-logout">
+
+                    <div>
+                        <h3>Sign Out</h3>
+                        <p>Sign out of your Veysa account.</p>
+                    </div>
+
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="profile-logout-button">
+                            Logout
+                        </button>
+                    </form>
+
+                </div>
+
+            </section>
 
         </div>
 
     </div>
+</div>
 
 {% endblock %}

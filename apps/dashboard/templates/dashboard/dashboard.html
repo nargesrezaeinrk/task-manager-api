@@ -1,111 +1,153 @@
-{% extends "dashboard/base.html" %}
+﻿{% extends "dashboard/base.html" %}
 
 {% block title %}
-    Dashboard | Task Manager
+    Dashboard | Veysa
 {% endblock %}
+
+{% block navigation %}{% endblock %}
 
 {% block content %}
 
-    <div class="dashboard-header">
-        <div>
-            <h1>Dashboard</h1>
-            <p>Welcome, {{ request.user.email }}</p>
-        </div>
-    </div>
+<div class="task-page">
 
+    {% include "dashboard/components/sidebar.html" %}
 
-    <section class="dashboard-section">
-        <h2>Overview</h2>
+    <div class="task-main">
 
-        <div class="overview-grid">
+        <!-- Top bar -->
+        <div class="task-topbar">
+            <button type="button" class="notification-button"
+                    aria-label="Notifications">
+                ♧
+            </button>
 
-            <div class="overview-card">
-                <h3>Total Tasks</h3>
-                <p>{{ total_tasks }}</p>
-            </div>
-
-            <div class="overview-card">
-                <h3>To Do</h3>
-                <p>{{ todo_tasks }}</p>
-            </div>
-
-            <div class="overview-card">
-                <h3>In Progress</h3>
-                <p>{{ in_progress_tasks }}</p>
-            </div>
-
-            <div class="overview-card">
-                <h3>Completed</h3>
-                <p>{{ completed_tasks }}</p>
-            </div>
-
-        </div>
-    </section>
-
-
-    <section class="dashboard-section">
-        <div class="section-header">
-            <h2>Recent Tasks</h2>
-            <a href="{% url 'task-list' %}" class="secondary-button">
-                View All Tasks
+            <a href="{% url 'profile' %}" class="task-profile">
+                {% if request.user.avatar %}
+                <img src="{{ request.user.avatar.url }}" alt="Profile picture">
+                {% else %}
+                <span class="profile-placeholder">
+                    {{ request.user.username|first|upper }}
+                </span>
+                {% endif %}
             </a>
         </div>
 
-        {% if tasks %}
+        <!-- Page heading -->
+        <div class="dashboard-page-header">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back, {{ request.user.email }}</p>
+            </div>
 
-        <div class="task-grid">
+            <a href="{% url 'create-task' %}" class="create-task-button">
+                <span>＋</span> Create New Task
+            </a>
+        </div>
 
-            {% for task in tasks %}
+        <!-- Overview -->
+        <section class="dashboard-section">
+            <div class="dashboard-section-heading">
+                <h2>Overview</h2>
+                <p>A quick look at your tasks.</p>
+            </div>
 
-                <article class="task-card">
+            <div class="overview-grid">
 
-                    <h3>
-                        <a href="{% url 'task-detail' task.pk %}">
-                            {{ task.title }}
-                        </a>
-                    </h3>
+                <article class="overview-card overview-total">
+                    <span class="overview-card-label">Total Tasks</span>
+                    <p>{{ total_tasks }}</p>
+                </article>
 
-                    <p>
-                        <strong>Status:</strong>
-                        {{ task.get_status_display }}
+                <article class="overview-card overview-todo">
+                    <span class="overview-card-label">To Do</span>
+                    <p>{{ todo_tasks }}</p>
+                </article>
+
+                <article class="overview-card overview-progress">
+                    <span class="overview-card-label">In Progress</span>
+                    <p>{{ in_progress_tasks }}</p>
+                </article>
+
+                <article class="overview-card overview-completed">
+                    <span class="overview-card-label">Completed</span>
+                    <p>{{ completed_tasks }}</p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Recent Tasks -->
+        <section class="dashboard-section dashboard-recent-section">
+
+            <div class="dashboard-section-heading dashboard-recent-heading">
+                <div>
+                    <h2>Recent Tasks</h2>
+                    <p>Your latest tasks, all in one place.</p>
+                </div>
+
+                <a href="{% url 'task-list' %}" class="dashboard-view-all">
+                    View All Tasks →
+                </a>
+            </div>
+
+            {% if tasks %}
+
+            <div class="dashboard-task-grid">
+
+                {% for task in tasks %}
+
+                <article class="dashboard-task-card">
+
+                    <div class="dashboard-task-card-header">
+                        <h3>
+                            <a href="{% url 'task-detail' task.pk %}">
+                                {{ task.title }}
+                            </a>
+                        </h3>
+
+                        <span class="priority-badge priority-{{ task.priority|lower }}">
+                            {{ task.get_priority_display }}
+                        </span>
+                    </div>
+
+                    <p class="dashboard-task-description">
+                        {{ task.description|default:"No description provided."|truncatewords:18 }}
                     </p>
 
-                    <p>
-                        <strong>Priority:</strong>
-                        {{ task.get_priority_display }}
-                    </p>
+                    <div class="dashboard-task-meta">
+                        <span class="status-badge status-{{ task.status|lower }}">
+                            {{ task.get_status_display }}
+                        </span>
 
-                    {% if task.due_date %}
-                    <p>
-                        <strong>Due:</strong>
-                        {{ task.due_date }}
-                    </p>
-                    {% endif %}
+                        {% if task.due_date %}
+                        <span class="dashboard-task-due">
+                            Due {{ task.due_date|date:"M d, Y" }}
+                        </span>
+                        {% endif %}
+                    </div>
 
                 </article>
 
-            {% endfor %}
+                {% endfor %}
 
-        </div>
+            </div>
 
-        {% else %}
+            {% else %}
 
-        <div class="empty-state">
-            <p>You don't have any tasks yet.</p>
-        </div>
+            <div class="dashboard-empty-state">
+                <h3>No tasks yet</h3>
+                <p>Create your first task and start organizing your work.</p>
 
-        {% endif %}
-    </section>
+                <a href="{% url 'create-task' %}" class="create-task-button">
+                    <span>＋</span> Create Your First Task
+                </a>
+            </div>
 
+            {% endif %}
 
-    <div class="dashboard-actions">
-        <a href="{% url 'create-task' %}" class="primary-button">
-            Create Task
-        </a>
+        </section>
 
-        <a href="{% url 'task-list' %}" class="secondary-button">
-            View All Tasks
-        </a>
     </div>
+</div>
 
 {% endblock %}
