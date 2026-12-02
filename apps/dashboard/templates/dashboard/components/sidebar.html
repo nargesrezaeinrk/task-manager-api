@@ -7,24 +7,30 @@
         <span>Veysa</span>
     </a>
 
+    <div class="sidebar-divider sidebar-brand-divider"></div>
+
     <nav class="sidebar-nav">
 
-        <a href="{% url 'dashboard' %}">
+        <a href="{% url 'dashboard' %}"
+           class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
             <span class="sidebar-icon dashboard-icon"></span>
             Dashboard
         </a>
 
-        <a href="{% url 'task-list' %}">
+        <a href="{% url 'task-list' %}"
+           class="{% if request.resolver_match.url_name == 'task-list' %}active{% endif %}">
             <span class="sidebar-icon tasks-icon"></span>
             My Tasks
         </a>
 
-        <a href="{% url 'create-task' %}">
+        <a href="{% url 'create-task' %}"
+           class="{% if request.resolver_match.url_name == 'create-task' %}active{% endif %}">
             <span class="sidebar-icon create-icon"></span>
             Create New Task
         </a>
 
-        <a href="{% url 'profile' %}">
+        <a href="{% url 'profile' %}"
+           class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}">
             <span class="sidebar-icon profile-icon"></span>
             Profile
         </a>

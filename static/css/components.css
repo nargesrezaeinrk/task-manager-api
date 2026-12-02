@@ -30,13 +30,13 @@
     font-family: "Playfair Display", serif;
     font-size: 29px;
     font-weight: 700;
-    color: #263B56;
+    color: #35465A;
     text-decoration: none;
     transition: color 0.2s;
 }
 
 .sidebar-brand:hover {
-    color: #407ADD;
+    color: #315FAE;
 }
 
 .sidebar-brand-mark {
@@ -85,6 +85,11 @@
     font-weight: 600;
 }
 
+.sidebar-nav a:hover .sidebar-icon,
+.sidebar-nav a.active .sidebar-icon {
+    background-color: currentColor;
+}
+
 /* Navigation icons */
 
 .sidebar-icon {
@@ -99,6 +104,10 @@
     -webkit-mask-repeat: no-repeat;
     -webkit-mask-position: center;
     -webkit-mask-size: contain;
+}
+
+.sidebar-nav a .sidebar-icon {
+    background-color: #7894B2;
 }
 
 .dashboard-icon {
@@ -126,9 +135,19 @@
     -webkit-mask-image: url("/static/icons/headphones.svg");
 }
 
+.sidebar-nav a .help-icon {
+    background-color: #89BC62;
+}
+
 .settings-icon {
     mask-image: url("/static/icons/settings.svg");
     -webkit-mask-image: url("/static/icons/settings.svg");
+}
+
+/* Create Task icon accent */
+
+.sidebar-nav a .sidebar-icon.create-icon {
+    background-color: #DD88C1;
 }
 
 /* Bottom navigation */
@@ -145,6 +164,10 @@
 
 .sidebar-bottom-nav {
     gap: 5px;
+}
+
+.sidebar-brand-divider {
+    margin: 0 4px 24px;
 }
 
 /* ===========================
