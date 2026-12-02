@@ -4,39 +4,17 @@
     Dashboard | Veysa
 {% endblock %}
 
-{% block navigation %}{% endblock %}
+{% block topbar_title %}Dashboard{% endblock %}
 
 {% block content %}
 
-<div class="task-page">
-
-    {% include "dashboard/components/sidebar.html" %}
-
-    <div class="task-main">
-
-        <!-- Top bar -->
-        <div class="task-topbar">
-            <button type="button" class="notification-button"
-                    aria-label="Notifications">
-                <span class="notification-icon"></span>
-            </button>
-
-            <a href="{% url 'profile' %}" class="task-profile">
-                {% if request.user.avatar %}
-                <img src="{{ request.user.avatar.url }}" alt="Profile picture">
-                {% else %}
-                <span class="profile-placeholder">
-                    {{ request.user.username|first|upper }}
-                </span>
-                {% endif %}
-            </a>
-        </div>
+<div class="dashboard-page">
 
         <!-- Page heading -->
         <div class="dashboard-page-header">
             <div>
-                <h1>Dashboard</h1>
-                <p>Welcome back, {{ request.user.email }}</p>
+                <h1>Welcome back!</h1>
+                <p>{{ request.user.email }}</p>
             </div>
 
             <a href="{% url 'create-task' %}" class="create-task-button">
@@ -147,7 +125,6 @@
 
         </section>
 
-    </div>
 </div>
 
 {% endblock %}

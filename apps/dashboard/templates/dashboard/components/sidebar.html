@@ -4,7 +4,7 @@
 
     <a href="{% url 'home' %}" class="sidebar-brand">
         <span class="sidebar-brand-mark">V</span>
-        <span>Veysa</span>
+        <span class="sidebar-brand-name">Veysa</span>
     </a>
 
     <div class="sidebar-divider sidebar-brand-divider"></div>
@@ -14,25 +14,25 @@
         <a href="{% url 'dashboard' %}"
            class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
             <span class="sidebar-icon dashboard-icon"></span>
-            Dashboard
+            <span class="sidebar-link-text">Dashboard</span>
         </a>
 
         <a href="{% url 'task-list' %}"
            class="{% if request.resolver_match.url_name == 'task-list' %}active{% endif %}">
             <span class="sidebar-icon tasks-icon"></span>
-            My Tasks
+            <span class="sidebar-link-text">My Tasks</span>
         </a>
 
         <a href="{% url 'create-task' %}"
            class="{% if request.resolver_match.url_name == 'create-task' %}active{% endif %}">
             <span class="sidebar-icon create-icon"></span>
-            Create New Task
+            <span class="sidebar-link-text">Create New Task</span>
         </a>
 
         <a href="{% url 'profile' %}"
            class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}">
             <span class="sidebar-icon profile-icon"></span>
-            Profile
+            <span class="sidebar-link-text">Profile</span>
         </a>
 
     </nav>
@@ -45,12 +45,12 @@
 
             <a href="#" class="sidebar-placeholder-link">
                 <span class="sidebar-icon help-icon"></span>
-                Help Center
+                <span class="sidebar-link-text">Help Center</span>
             </a>
 
             <a href="#" class="sidebar-placeholder-link">
                 <span class="sidebar-icon settings-icon"></span>
-                Settings
+                <span class="sidebar-link-text">Settings</span>
             </a>
 
         </nav>
