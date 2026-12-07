@@ -134,6 +134,12 @@ class ProfileForm(forms.ModelForm):
             "avatar",
             "mantra",
         )
+
+        widgets = {
+            "mantra": forms.Textarea(attrs={
+                "rows": 3,
+            }),
+        }
         
     def clean_email(self):
         email = self.cleaned_data["email"]     

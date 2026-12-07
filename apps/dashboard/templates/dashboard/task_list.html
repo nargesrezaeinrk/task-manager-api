@@ -9,29 +9,9 @@
 {% block content %}
 
     <div class="task-page">
-        <!-- Sidebar -->
-        {% include "dashboard/components/sidebar.html" %}
-
+        
         <!-- Main content-->
         <div class="task-main">
-
-            <!-- Top bar -->
-            <div class="task-topbar">
-                <button type="button" class="notification-button"
-                        aria-label="Notifications">
-                    <span class="notification-icon"></span>
-                </button>
-
-                <a href="{% url 'profile' %}" class="task-profile">
-                    {% if request.user.avatar %}
-                    <img src="{{ request.user.avatar.url }}" alt="Profile picture">
-                    {% else %}
-                    <span class="profile-placeholder">
-                        {{ request.user.username|first|upper }}
-                    </span>
-                    {% endif %}
-                </a>
-            </div>
 
             <!-- Page heading -->
             <div class="task-list-header">

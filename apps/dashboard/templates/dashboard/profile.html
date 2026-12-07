@@ -10,45 +10,11 @@
 
 <div class="task-page">
 
-    {% include "dashboard/components/sidebar.html" %}
-
     <div class="task-main">
-
-        <!-- Top bar -->
-        <div class="task-topbar">
-            <button type="button" class="notification-button"
-                    aria-label="Notifications">
-                <span class="notification-icon"></span>
-            </button>
-
-            <a href="{% url 'profile' %}" class="task-profile">
-                {% if request.user.avatar %}
-                <img src="{{ request.user.avatar.url }}" alt="Profile picture">
-                {% else %}
-                <span class="profile-placeholder">
-                    {{ request.user.username|first|upper }}
-                </span>
-                {% endif %}
-            </a>
-        </div>
-
-        <!-- Page heading -->
-        <div class="profile-page-header">
-            <h1>My Profile</h1>
-            <p>Manage your personal information and account settings.</p>
-        </div>
 
         <div class="profile-container">
 
             <section class="profile-card">
-
-                <!-- Profile introduction -->
-                <div class="profile-card-header">
-                    <div>
-                        <h2>Personal Information</h2>
-                        <p>Update your profile details and picture.</p>
-                    </div>
-                </div>
 
                 <!-- Avatar -->
                 <div class="profile-avatar-section">
@@ -64,8 +30,8 @@
                     </div>
 
                     <div class="profile-avatar-text">
-                        <h3>{{ user.username }}</h3>
-                        <p>{{ user.email }}</p>
+                        <h3>{{ user.first_name|default:user.username }}</h3>
+                        <p>@{{ user.username }}</p>
                     </div>
 
                 </div>
@@ -78,7 +44,7 @@
                     {{ form.as_p }}
 
                     <div class="profile-form-actions">
-                        <button type="submit" class="create-task-button">
+                        <button type="submit" class="profile-save-button">
                             Save Changes
                         </button>
                     </div>
