@@ -4,22 +4,24 @@
     Register | Task Manager
 {% endblock %}
 
+{% block topbar_title %}Create New Account{% endblock %}
+
 {% block content %}
-    <div class="auth-container">
-        <div class="auth-card">
-            <h1>Create Account</h1>
+<div class="auth-container">
+    <div class="auth-card">
+        <h1>Create Account</h1>
 
-            <form method="post">
-                {% csrf_token %}
-                {{ form.as_p }}
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
 
-                <button type="submit">Register</button>
-            </form>
+            <button type="submit">Register</button>
+        </form>
 
-            <p class="auth-footer">
-                Already have an account?
-                <a href="{% url 'login' %}">Login</a>
-            </p>
-        </div>
+        <p class="auth-footer">
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </p>
     </div>
+</div>
 {% endblock %}

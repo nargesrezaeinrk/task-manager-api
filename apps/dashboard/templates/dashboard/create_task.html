@@ -4,90 +4,92 @@
     Create Task | Task Manager
 {% endblock %}
 
+{% block topbar_title %}Create Task{% endblock %}
+
 {% block content %}
 
-    <div class="task-form-container">
+<div class="task-form-container">
 
-        <div class="task-form-card">
+    <div class="task-form-card">
 
-            <div class="task-form-header">
-                <h1>Create Task</h1>
-                <p>Add a new task to your task list.</p>
-            </div>
-
-            <form method="post">
-                {% csrf_token %}
-
-                <div class="task-form-layout">
-
-                    <div class="task-form-main">
-
-                        <div class="form-field">
-                            {{ form.title.label_tag }}
-                            {{ form.title }}
-                            {{ form.title.errors }}
-                        </div>
-
-                        <div class="form-field">
-                            {{ form.description.label_tag }}
-                            {{ form.description }}
-                            {{ form.description.errors }}
-                        </div>
-
-                        <div class="form-field">
-                            {{ form.labels.label_tag }}
-                            {{ form.labels }}
-                            {{ form.labels.errors }}
-                        </div>
-
-                        <div class="task-form-row">
-
-                            <div class="form-field">
-                                {{ form.status.label_tag }}
-                                {{ form.status }}
-                                {{ form.status.errors }}
-                            </div>
-
-                            <div class="form-field">
-                                {{ form.priority.label_tag }}
-                                {{ form.priority }}
-                                {{ form.priority.errors }}
-                            </div>
-
-                            <div class="form-field">
-                                {{ form.due_date.label_tag }}
-                                {{ form.due_date }}
-                                {{ form.due_date.errors }}
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                    <div class="task-image-placeholder">
-                        <div class="placeholder-content">
-                            <span>YOUR TASK</span>
-                            <h3>A space for your ideas.</h3>
-                            <p>Your task image will appear here.</p>
-                        </div>
-                    </div>
-
-                </div>
-
-                <div class="task-form-actions">
-                    <button type="submit" class="primary-button">
-                        Create Task
-                    </button>
-
-                    <a href="{% url 'task-list' %}" class="secondary-button">
-                        Cancel
-                    </a>
-                </div>
-
-            </form>
-
+        <div class="task-form-header">
+            <h1>Create Task</h1>
+            <p>Add a new task to your task list.</p>
         </div>
 
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="task-form-layout">
+
+                <div class="task-form-main">
+
+                    <div class="form-field">
+                        {{ form.title.label_tag }}
+                        {{ form.title }}
+                        {{ form.title.errors }}
+                    </div>
+
+                    <div class="form-field">
+                        {{ form.description.label_tag }}
+                        {{ form.description }}
+                        {{ form.description.errors }}
+                    </div>
+
+                    <div class="form-field">
+                        {{ form.labels.label_tag }}
+                        {{ form.labels }}
+                        {{ form.labels.errors }}
+                    </div>
+
+                    <div class="task-form-row">
+
+                        <div class="form-field">
+                            {{ form.status.label_tag }}
+                            {{ form.status }}
+                            {{ form.status.errors }}
+                        </div>
+
+                        <div class="form-field">
+                            {{ form.priority.label_tag }}
+                            {{ form.priority }}
+                            {{ form.priority.errors }}
+                        </div>
+
+                        <div class="form-field">
+                            {{ form.due_date.label_tag }}
+                            {{ form.due_date }}
+                            {{ form.due_date.errors }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="task-image-placeholder">
+                    <div class="placeholder-content">
+                        <span>YOUR TASK</span>
+                        <h3>A space for your ideas.</h3>
+                        <p>Your task image will appear here.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="task-form-actions">
+                <button type="submit" class="primary-button">
+                    Create Task
+                </button>
+
+                <a href="{% url 'task-list' %}" class="secondary-button">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+
     </div>
+
+</div>
 
 {% endblock %}

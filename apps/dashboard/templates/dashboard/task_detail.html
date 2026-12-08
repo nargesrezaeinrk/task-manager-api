@@ -4,113 +4,115 @@
     {{ task.title }} | Veysa
 {% endblock %}
 
+{% block topbar_title %}Task Detail{% endblock %}
+
 {% block content %}
 
-    <div class="task-detail">
+<div class="task-detail">
 
-        <!--Page header-->
-        <div class="task-detail-header">
-            <div>
-                <a href="{% url 'task-list' %}" class="task-back-link">
-                    ← Back to my tasks
-                </a>
+    <!--Page header-->
+    <div class="task-detail-header">
+        <div>
+            <a href="{% url 'task-list' %}" class="task-back-link">
+                ← Back to my tasks
+            </a>
 
-                <h1>{{ task.title }}</h1>
+            <h1>{{ task.title }}</h1>
 
-                <div class="task-list-badges">
-                    <span class="status-badge status-{{ task.status|lower }}">
-                        {{ task.get_priority_display }}
-                    </span>
-                </div>
-            </div>
-
-            <div class="task-detail-header-actions">
-                <a href="{% url 'edit-task' task.pk %}"
-                   class="task-action-button edit-button">
-                    Edit Task
-                </a>
-
-                <a href="{% url 'delete-task' task.pk %}"
-                   class="task-action-button delete-button">
-                    Delete
-                </a>
+            <div class="task-list-badges">
+                <span class="status-badge status-{{ task.status|lower }}">
+                    {{ task.get_priority_display }}
+                </span>
             </div>
         </div>
 
-        <!--Main content-->
-        <div class="task-detail-layout">
+        <div class="task-detail-header-actions">
+            <a href="{% url 'edit-task' task.pk %}"
+               class="task-action-button edit-button">
+                Edit Task
+            </a>
 
-            <!-- Main task content -->
-            <div class="task-detail-main">
-
-                <section class="task-detail-card">
-
-                    <div class="task-detail-section">
-                        <h2>Description</h2>
-
-                        <p>
-                            {{ task.description|default:"No description provided." }}
-                        </p>
-                    </div>
-
-                    <div class="task-detail-section">
-                        <h2>Labels</h2>
-
-                        <div class="task-detail-labels">
-
-                            {% for label in task.labels.all %}
-                            <span class="task-label"
-                                  style="--label-color: {{ label.color }};">
-                                {{ label.name }}
-                            </span>
-                            {% empty %}
-                            <p class="no-labels">
-                                No labels assigned to this task.
-                            </p>
-                            {% endfor %}
-
-                        </div>
-                    </div>
-
-                </section>
-            </div>
-
-            <!--Task information-->
-            <aside class="task-detail-sidebar">
-
-                <section class="task-detail-card">
-                    <h2>Task Information</h2>
-
-                    <div class="task-detail-info">
-
-                        {% if task.due_date %}
-                        <div>
-                            <span>Due date</span>
-                            <p>{{ task.due_date|date:"M d, Y" }}</p>
-                        </div>
-                        {% endif %}
-
-                        <div>
-                            <span>Created</span>
-                            <p>{{ task.created_at|date:"M d, Y" }}</p>
-                        </div>
-
-                        <div>
-                            <span>Last updated</span>
-                            <p>{{ task.updated_at|date:"M d, Y" }}</p>
-                        </div>
-
-                    </div>
-                </section>
-
-                {% if task.status != "COMPLETED" %}
-                    <a href="{% url 'complete-task' task.pk %}" class="task-detail-complete-link">
-                            Mark as Completed
-                    </a>
-                {% endif %}
-
-            </aside>
-
+            <a href="{% url 'delete-task' task.pk %}"
+               class="task-action-button delete-button">
+                Delete
+            </a>
         </div>
     </div>
+
+    <!--Main content-->
+    <div class="task-detail-layout">
+
+        <!-- Main task content -->
+        <div class="task-detail-main">
+
+            <section class="task-detail-card">
+
+                <div class="task-detail-section">
+                    <h2>Description</h2>
+
+                    <p>
+                        {{ task.description|default:"No description provided." }}
+                    </p>
+                </div>
+
+                <div class="task-detail-section">
+                    <h2>Labels</h2>
+
+                    <div class="task-detail-labels">
+
+                        {% for label in task.labels.all %}
+                        <span class="task-label"
+                              style="--label-color: {{ label.color }};">
+                            {{ label.name }}
+                        </span>
+                        {% empty %}
+                        <p class="no-labels">
+                            No labels assigned to this task.
+                        </p>
+                        {% endfor %}
+
+                    </div>
+                </div>
+
+            </section>
+        </div>
+
+        <!--Task information-->
+        <aside class="task-detail-sidebar">
+
+            <section class="task-detail-card">
+                <h2>Task Information</h2>
+
+                <div class="task-detail-info">
+
+                    {% if task.due_date %}
+                    <div>
+                        <span>Due date</span>
+                        <p>{{ task.due_date|date:"M d, Y" }}</p>
+                    </div>
+                    {% endif %}
+
+                    <div>
+                        <span>Created</span>
+                        <p>{{ task.created_at|date:"M d, Y" }}</p>
+                    </div>
+
+                    <div>
+                        <span>Last updated</span>
+                        <p>{{ task.updated_at|date:"M d, Y" }}</p>
+                    </div>
+
+                </div>
+            </section>
+
+            {% if task.status != "COMPLETED" %}
+            <a href="{% url 'complete-task' task.pk %}" class="task-detail-complete-link">
+                Mark as Completed
+            </a>
+            {% endif %}
+
+        </aside>
+
+    </div>
+</div>
 {% endblock %}

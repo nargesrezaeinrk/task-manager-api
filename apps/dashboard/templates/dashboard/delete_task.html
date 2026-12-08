@@ -4,37 +4,39 @@
     Delete {{ task.title }} | Task Manager
 {% endblock %}
 
+{% block topbar_title %}Delete Task{% endblock %}
+
 {% block content %}
 
-    <div class="delete-task-container">
+<div class="delete-task-container">
 
-        <div class="delete-task-card">
+    <div class="delete-task-card">
 
-            <h1>Delete Task</h1>
+        <h1>Delete Task</h1>
 
-            <p>
-                Are you sure you want to delete
-                <strong>{{ task.title }}</strong>?
-            </p>
+        <p>
+            Are you sure you want to delete
+            <strong>{{ task.title }}</strong>?
+        </p>
 
-            <p class="delete-task-warning">
-                This action cannot be undone.
-            </p>
+        <p class="delete-task-warning">
+            This action cannot be undone.
+        </p>
 
-            <form method="post" class="delete-task-actions">
-                {% csrf_token %}
+        <form method="post" class="delete-task-actions">
+            {% csrf_token %}
 
-                <button type="submit" class="danger-button">
-                    Yes, Delete
-                </button>
+            <button type="submit" class="danger-button">
+                Yes, Delete
+            </button>
 
-                <a href="{% url 'task-detail' task.pk %}" class="secondary-button">
-                    Cancel
-                </a>
-            </form>
-
-        </div>
+            <a href="{% url 'task-detail' task.pk %}" class="secondary-button">
+                Cancel
+            </a>
+        </form>
 
     </div>
+
+</div>
 
 {% endblock %}
