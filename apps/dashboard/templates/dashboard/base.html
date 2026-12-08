@@ -40,9 +40,9 @@
                         <img src="{{ request.user.avatar.url }}"
                              alt="Profile picture">
                         {% else %}
-                        <span class="profile-placeholder">
-                            {{ request.user.username|first|upper }}
-                        </span>
+                        <img src="{% static 'images/profile-placeholder.png' %}"
+                             alt="Default profile picture"
+                             class="profile-placeholder-image">
                         {% endif %}
                     </a>
 
