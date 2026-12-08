@@ -36,7 +36,7 @@
                     <!-- Add New Week -->
 
                     <form method="POST"
-                          action="{% url 'create_weekly_planner' %}"
+                          action="{% url 'create-weekly-planner' %}"
                           class="add-week-form">
 
                         {% csrf_token %}
@@ -57,7 +57,7 @@
 
                 <div>
                     {% if older_week %}
-                    <a href="{% url 'weekly_planner_detail' older_week.pk %}"
+                    <a href="{% url 'weekly-planner-detail' older_week.pk %}"
                        class="navigation-button planner-guard-link">
                         &larr; Previous Week
                     </a>
@@ -66,7 +66,7 @@
 
                 <div>
                     {% if newer_week %}
-                    <a href="{% url 'weekly_planner_detail' newer_week.pk %}"
+                    <a href="{% url 'weekly-planner-detail' newer_week.pk %}"
                        class="navigation-button planner-guard-link">
                         Next Week &rarr;
                     </a>
@@ -79,7 +79,7 @@
             <!-- Planner Table -->
 
             <form method="POST"
-                  action="{% url 'save_weekly_planner' weekly_planner.pk %}"
+                  action="{% url 'save-weekly-planner' weekly_planner.pk %}"
                   id="planner-form">
 
                 {% csrf_token %}

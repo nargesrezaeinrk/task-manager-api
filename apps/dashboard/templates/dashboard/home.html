@@ -1,24 +1,119 @@
-﻿{% extends "dashboard/base.html" %}
+﻿{% extends "dashboard/landing_base.html" %}
+{% load static %}
 
-{% block content %}
-    <div class="home-page">
-        <h1 class="hero-title">Take control of your day.</h1>
-        <p class="hero-description">Organize your tasks, track your progress, and make every day count.</p>
+{% block title %}
+    Home | Veysa
+{% endblock %}
 
-        <div class="hero-actions">
-            <a href="{% url 'register' %}" class="hero-primary-btn">Get Started</a>
+{% block navigation %}
 
-            <a href="{% url 'login' %}" class="hero-secondary-btn">Sign In</a>
+    <header class="landing-navbar">
+
+        <a href="{% url 'home' %}" class="landing-brand">
+            Veysa
+        </a>
+
+        <nav class="landing-nav-links" aria-label="Main navigation">
+            <a href="{% url 'home' %}"
+               class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+                Home
+            </a>
+
+            <!-- Copy the existing URL names from your sidebar -->
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'task-list' %}">My Tasks</a>
+
+            <!-- Replace with the actual planner URL name -->
+            <a href="{% url 'planner_dashboard' %}">Planner</a>
+        </nav>
+
+        <div class="landing-nav-action">
+
+            {% if request.user.is_authenticated %}
+
+                <a href="{% url 'profile' %}"
+                   class="task-profile"
+                   aria-label="Your profile">
+
+                    {% if request.user.avatar %}
+                        <img src="{{ request.user.avatar.url }}"
+                             alt="Profile picture">
+                    {% else %}
+                        <img src="{% static 'images/profile-placeholder.png' %}"
+                             alt="Default profile picture"
+                             class="profile-placeholder-image">
+                    {% endif %}
+                </a>
+
+            {% else %}
+
+            <a href="{% url 'login' %}" class="landing-signin">
+                Sign In
+            </a>
+
+            {% endif %}
+
         </div>
 
-        <a href="#features" class="scroll-down" aria-label="Scroll down">⌄</a>
+    </header>
 
-        <a href="#features" class="scroll-text">scroll down to explore</a>
-    </div>
+{% endblock %}
 
-    <section class="features-section" id="features">
-        <h2 class="feature-title">Make every day count.</h2>
-        <p class="feature-description">Everything you need to stay organized and productive.</p>
-    </section>
+
+{% block content %}
+
+    <main class="landing-page">
+
+        <!-- Hero -->
+        <section class="hero-section" id="home">
+
+            <div class="hero-content">
+
+                <div class="hero-main">
+
+                    <h1 class="hero-title">
+                        Make space for what matters.
+                    </h1>
+
+                    {% if request.user.is_authenticated %}
+
+                    <a href="{% url 'create-task' %}"
+                       class="hero-primary-btn">
+                        Create Task
+                    </a>
+
+                    {% else %}
+
+                    <a href="{% url 'register' %}"
+                       class="hero-primary-btn">
+                        Get Started
+                    </a>
+
+                    {% endif %}
+
+                </div>
+
+                <div class="hero-description">
+                    <p>
+                        A calmer way to organize your tasks,
+                        plan your time, and focus on what
+                        moves you forward.
+                    </p>
+                </div>
+
+            </div>
+
+            <a href="#philosophy"
+               class="scroll-down"
+               aria-label="Scroll to explore">
+                <span>SCROLL TO EXPLORE</span>
+                <span class="scroll-chevron">⌄</span>
+            </a>
+
+        </section>
+
+        <!-- Remaining sections will be added next -->
+
+    </main>
 
 {% endblock %}

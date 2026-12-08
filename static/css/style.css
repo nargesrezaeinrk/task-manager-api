@@ -1857,7 +1857,8 @@ main {
     box-shadow: none;
 }
 
-/**/
+/* Homepage */
+
 .home-page {
     min-height: 70vh;
     margin-top: 60px;
@@ -2299,7 +2300,7 @@ main {
 .app-main {
     min-height: 100vh;
     margin-left: var(--sidebar-width);
-    padding: var(--topbar-height) 36px 40px;
+    padding: calc(var(--topbar-height) - 3px) 36px 40px;
     background-color: #F8F9FC;
     transition: margin-left 0.25s ease;
 }
