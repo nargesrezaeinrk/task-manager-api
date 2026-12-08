@@ -1,54 +1,76 @@
 ﻿{% load static %}
 
-<aside class="task-sidebar">
+<aside class="task-sidebar" id="app-sidebar">
 
-    <a href="{% url 'home' %}" class="sidebar-brand">
-        <span class="sidebar-brand-mark">V</span>
-        <span class="sidebar-brand-name">Veysa</span>
-    </a>
+    <div class="sidebar-header">
+        <!-- Brand -->
+        <a href="{% url 'home' %}" class="sidebar-brand"
+           aria-label="Veysa home">
+            <span class="sidebar-brand-mark">V</span>
+            <span class="sidebar-brand-name">Veysa</span>
+        </a>
 
+        <button type="button"
+                class="sidebar-toggle"
+                id="sidebar-toggle"
+                aria-label="Collapse sidebar"
+                aria-controls="app-sidebar"
+                aria-expanded="true">
+            <span class="sidebar-toggle-icon" aria-hidden="true">
+                <span class="sidebar-toggle-icon" aria-hidden="true"></span>
+            </span>
+        </button>
+    </div>
     <div class="sidebar-divider sidebar-brand-divider"></div>
 
+    <!-- Main navigation -->
     <nav class="sidebar-nav">
 
         <a href="{% url 'dashboard' %}"
-           class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+           class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"
+           aria-label="Dashboard">
             <span class="sidebar-icon dashboard-icon"></span>
             <span class="sidebar-link-text">Dashboard</span>
         </a>
 
         <a href="{% url 'task-list' %}"
-           class="{% if request.resolver_match.url_name == 'task-list' %}active{% endif %}">
+           class="{% if request.resolver_match.url_name == 'task-list' %}active{% endif %}"
+           aria-label="My Tasks">
             <span class="sidebar-icon tasks-icon"></span>
             <span class="sidebar-link-text">My Tasks</span>
         </a>
 
         <a href="{% url 'create-task' %}"
-           class="{% if request.resolver_match.url_name == 'create-task' %}active{% endif %}">
+           class="{% if request.resolver_match.url_name == 'create-task' %}active{% endif %}"
+           aria-label="Create New Task">
             <span class="sidebar-icon create-icon"></span>
             <span class="sidebar-link-text">Create New Task</span>
         </a>
 
         <a href="{% url 'profile' %}"
-           class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}">
+           class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}"
+           aria-label="Profile">
             <span class="sidebar-icon profile-icon"></span>
             <span class="sidebar-link-text">Profile</span>
         </a>
 
     </nav>
 
+    <!-- Bottom navigation -->
     <div class="sidebar-bottom">
 
         <div class="sidebar-divider"></div>
 
         <nav class="sidebar-nav sidebar-bottom-nav">
 
-            <a href="#" class="sidebar-placeholder-link">
+            <a href="#" class="sidebar-placeholder-link"
+               aria-label="Help Center">
                 <span class="sidebar-icon help-icon"></span>
                 <span class="sidebar-link-text">Help Center</span>
             </a>
 
-            <a href="#" class="sidebar-placeholder-link">
+            <a href="#" class="sidebar-placeholder-link"
+               aria-label="Settings">
                 <span class="sidebar-icon settings-icon"></span>
                 <span class="sidebar-link-text">Settings</span>
             </a>

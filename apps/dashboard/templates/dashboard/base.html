@@ -27,6 +27,7 @@
                 </div>
 
                 <div class="app-topbar-actions">
+
                     <button type="button"
                             class="notification-button"
                             aria-label="Notifications">
@@ -34,9 +35,7 @@
                     </button>
 
                     <a href="{% url 'profile' %}"
-                       class="task-profile"
-                       aria-label="Your profile">
-
+                       class="task-profile" aria-label="Your profile">
                         {% if request.user.avatar %}
                         <img src="{{ request.user.avatar.url }}"
                              alt="Profile picture">
@@ -45,8 +44,8 @@
                             {{ request.user.username|first|upper }}
                         </span>
                         {% endif %}
-
                     </a>
+
                 </div>
             </header>
 
@@ -91,6 +90,8 @@
             {% if request.user.is_authenticated %}
         </div>
         {% endif %}
+
+        <script src="{% static 'js/sidebar.js' %}" defer></script>
 
         {% block extra_js %}{% endblock %}
 

@@ -2,13 +2,20 @@
    Sidebar
 =========================== */
 
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
 /* Brand */
 
 .sidebar-brand {
     display: flex;
     align-items: center;
     gap: 11px;
-    margin: 0 0 34px;
+    margin: 0;
     padding: 0 8px;
     font-family: "Playfair Display", serif;
     font-size: 29px;
@@ -141,7 +148,7 @@
 
 .sidebar-divider {
     height: 1px;
-    margin: 24px 4px 16px;
+    margin: 24px 4px 14px;
     background-color: #E5EAF0;
 }
 
@@ -150,9 +157,147 @@
 }
 
 .sidebar-brand-divider {
-    margin: 0 4px 24px;
+    margin: 0 4px 14px;
+}
+
+/* ===========================
+   Sidebar Toggle
+=========================== */
+
+.sidebar-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s;
+}
+
+.sidebar-toggle:hover {
+    background-color: #F1F6FD;
+}
+
+.sidebar-toggle:focus-visible {
+    outline: 2px solid #407ADD;
+    outline-offset: 2px;
+}
+
+.sidebar-toggle-icon {
+    display: block;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    background-color: #7894B2;
+    mask-image: url("/static/icons/panel-left-close.svg");
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+    -webkit-mask-image: url("/static/icons/panel-left-close.svg");
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+}
+
+.sidebar-collapsed .sidebar-toggle-icon {
+    mask-image: url("/static/icons/panel-left-open.svg");
+    -webkit-mask-image: url("/static/icons/panel-left-open.svg");
+}
+
+.sidebar-toggle:hover .sidebar-toggle-icon {
+    background-color: #407ADD;
+}
+
+/* ===========================
+   Collapsed Sidebar
+=========================== */
+
+/* Header */
+
+.sidebar-collapsed .sidebar-header {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+/* Brand */
+
+.sidebar-collapsed .sidebar-brand {
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+}
+
+.sidebar-brand-name {
+    white-space: nowrap;
+    overflow: hidden;
+    max-width: 120px;
+    opacity: 1;
+    transition: max-width 0.2s ease, opacity 0.15s ease;
 }
 
 .sidebar-link-text {
     white-space: nowrap;
+    overflow: hidden;
+    max-width: 150px;
+    opacity: 1;
+    transition: max-width 0.2s ease, opacity 0.15s ease;
+}
+.sidebar-collapsed .sidebar-brand-name {
+    max-width: 0;
+    opacity: 0;
+}
+
+/* Navigation links */
+
+.sidebar-collapsed .sidebar-nav a {
+    justify-content: center;
+    gap: 0;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.sidebar-collapsed .sidebar-link-text {
+    max-width: 0;
+    opacity: 0;
+}
+
+/* Keep icons centered and visible */
+
+.sidebar-collapsed .sidebar-icon {
+    flex-shrink: 0;
+}
+
+/* Preserve divider spacing */
+
+.sidebar-collapsed .sidebar-brand-divider {
+    margin-left: 4px;
+    margin-right: 4px;
+}
+
+.sidebar-collapsed .task-sidebar {
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.sidebar-collapsed .sidebar-header {
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar-collapsed .sidebar-toggle {
+    margin-left: 0;
+    align-self: center;
 }
