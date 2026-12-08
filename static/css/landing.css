@@ -45,7 +45,7 @@
     font-family: "Playfair Display", serif;
     font-size: 27px;
     font-weight: 700;
-    color: #35465A;
+    color: #17191d;
     text-decoration: none;
 }
 
@@ -58,18 +58,18 @@
     gap: 30px;
 }
 
-    .landing-nav-links a {
-        color: #555B63;
-        font-size: 13px;
-        font-weight: 500;
-        text-decoration: none;
-        transition: color 0.2s ease;
-    }
+.landing-nav-links a {
+    color: #555B63;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
 
-        .landing-nav-links a:hover,
-        .landing-nav-links a.active {
-            color: #17191D;
-        }
+.landing-nav-links a:hover,
+.landing-nav-links a.active {
+    color: #17191D;
+}
 
 
 /* Right-side action */
@@ -92,11 +92,10 @@
     transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-    .landing-signin:hover {
-        background-color: #F5F6F8;
-        border-color: #D5D9DF;
-    }
-
+.landing-signin:hover {
+    background-color: #F5F6F8;
+    border-color: #D5D9DF;
+}
 
 /* ===========================
    Hero
@@ -150,11 +149,10 @@
     transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-    .hero-primary-btn:hover {
-        background-color: #CC76B0;
-        transform: translateY(-2px);
-    }
-
+.hero-primary-btn:hover {
+    background-color: #CC76B0;
+    transform: translateY(-2px);
+}
 
 /* Supporting text */
 
@@ -164,41 +162,59 @@
     padding-bottom: 8px;
 }
 
-    .hero-description p {
-        margin: 0;
-        color: #858B94;
-        font-size: 15px;
-        line-height: 1.9;
-    }
-
+.hero-description p {
+    margin: 0;
+    color: #858B94;
+    font-size: 15px;
+    line-height: 1.9;
+}
 
 /* Scroll indicator */
 
 .scroll-down {
     position: absolute;
-    left: 50%;
-    bottom: 28px;
-    transform: translateX(-50%);
+    bottom: 35px;
+    left: 0;
+    right: 0;
+    width: fit-content;
+    margin: 0 auto;
     display: flex;
-    flex-direction: column;
     align-items: center;
     gap: 5px;
     color: #858B94;
     font-size: 10px;
+    font-weight: 500;
     letter-spacing: 1.5px;
     text-decoration: none;
+    transition: color 0.2s ease;
 }
 
-.scroll-chevron {
-    font-size: 26px;
-    line-height: 1;
-    transition: transform 0.2s ease;
+.scroll-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    font-size: 15px;
+    flex-shrink: 0;
 }
 
-.scroll-down:hover .scroll-chevron {
-    transform: translateY(5px);
+.scroll-down:hover {
+    color: #444444;
 }
 
+.scroll-down:hover .scroll-arrow {
+    animation: arrow-bounce 0.6s ease-in-out infinite;
+}
+
+@keyframes arrow-bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(4px);
+    }
+}
 
 /* ===========================
    Responsive Navigation & Hero
