@@ -601,6 +601,105 @@ planner-event.green {
 }
 
 /* ===========================
+   Closing Section & Footer
+=========================== */
+
+.closing-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 70vh;
+    padding: 120px 7%;
+    box-sizing: border-box;
+    background-color: #F8F9FC;
+}
+
+.closing-content {
+    width: 100%;
+    max-width: 760px;
+    text-align: center;
+}
+
+.closing-content h2 {
+    margin: 0 auto 22px;
+    max-width: 720px;
+    color: #17191D;
+    font-size: clamp(38px, 5vw, 62px);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -1.8px;
+}
+
+.closing-content p {
+    max-width: 520px;
+    margin: 0 auto 32px;
+    color: #858B94;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.closing-primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 27px;
+    border-radius: 10px;
+    background-color: #DD88C1;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 5px 14px rgba(221, 136, 193, 0.2);
+}
+
+.closing-primary-btn:hover {
+    background-color: #CE76B1;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(221, 136, 193, 0.25);
+}
+
+.landing-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 35px 7%;
+    background-color: #FFFFFF;
+    border-top: 1px solid #E5EAF0;
+}
+
+.landing-footer-brand {
+    color: #000000;
+    font-family: "Playfair Display", serif;
+    font-size: 25px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.landing-footer-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.landing-footer-links a {
+    color: #858B94;
+    font-size: 12px;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.landing-footer-links a:hover {
+    color: #17191D;
+}
+
+.landing-footer-copy {
+    color: #A0A5AD;
+    font-size: 11px;
+}
+
+/* ===========================
    Responsive Navigation & Hero
 =========================== */
 

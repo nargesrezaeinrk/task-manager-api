@@ -238,6 +238,32 @@
             </div>
         </section>
 
+        <section class="closing-section">
+            <div class="closing-content">
+                <span class="section-eyebrow">A LITTLE MORE INTENTION</span>
+                <h2>Ready to make a little more room for what matters?</h2>
+                <p>Start creating a space for your tasks, plans, and everything you want to move forward.</p>
+
+                {% if request.user.is_authenticated %}
+                    <a href="{% url 'create-task' %}" class="closing-primary-btn">Create Your First Task</a>
+                {% else %}
+                    <a href="{% url 'register' %}" class="closing-primary-btn">Get Started</a>
+                {% endif %}
+            </div>
+        </section>
+
+        <footer class="landing-footer">
+            <a href="{% url 'home' %}" class="landing-footer-brand">Veysa</a>
+
+            <nav class="landing-footer-links" aria-label="Footer navigation">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'login' %}">Sign In</a>
+                <a href="{% url 'register' %}">Get Started</a>
+            </nav>
+
+            <span class="landing-footer-copy">© {% now "Y" %} Veysa. All rights reserved.</span>
+        </footer>
+
     </main>
 
 {% endblock %}
