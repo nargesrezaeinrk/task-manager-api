@@ -217,6 +217,258 @@
 }
 
 /* ===========================
+   Philosophy Section
+=========================== */
+
+.philosophy-section {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 7%;
+    box-sizing: border-box;
+    background-color: #FFFFFF;
+}
+
+.philosophy-content {
+    width: 100%;
+    max-width: 900px;
+    text-align: center;
+}
+
+.section-eyebrow {
+    display: block;
+    margin-bottom: 28px;
+    color: #89BC62;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+philosophy-content h2 {
+    margin: 0 0 28px;
+    color: #17191D;
+    font-size: clamp(38px, 5vw, 62px);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -1.8px;
+}
+
+.philosophy-content p {
+    max-width: 520px;
+    margin: 0 auto;
+    color: #858B94;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* ===========================
+   Dashboard Show Case
+=========================== */
+
+.dashboard-showcase {
+    padding: 130px 7% 150px;
+    background-color: #F8F9FC;
+    overflow: hidden;
+}
+
+.dashboard-showcase-content {
+    max-width: 760px;
+    margin: 0 auto 65px;
+    text-align: center;
+}
+
+.dashboard-showcase-content h2 {
+    margin: 0 0 20px;
+    color: #17191D;
+    font-size: clamp(38px, 5vw, 62px);
+    font-weight: 500;
+    letter-spacing: -1.8px;
+}
+
+.dashboard-showcase-content p {
+    color: #858B94;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.dashboard-preview {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    width: 100%;
+    max-width: 1050px;
+    min-height: 510px;
+    margin: 0 auto;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid #E5EAF0;
+    border-radius: 18px;
+    box-shadow: 0 25px 70px rgba(50, 60, 75, 0.08);
+}
+
+.preview-sidebar {
+    padding: 30px 18px;
+    background: #FFFFFF;
+    border-right: 1px solid #E5EAF0;
+}
+
+.preview-brand {
+    margin-bottom: 45px;
+    padding-left: 10px;
+    color: #000000;
+    font-family: "Playfair Display", serif;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.preview-nav-item {
+    margin-bottom: 9px;
+    padding: 12px 10px;
+    border-radius: 8px;
+    color: #7894B2;
+    font-size: 12px;
+}
+
+.preview-nav-item.active {
+    background: #E8F0FC;
+    color: #407ADD;
+    font-weight: 600;
+}
+
+.preview-main {
+    padding: 38px;
+    background: #F8F9FC;
+}
+
+.preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 35px;
+}
+
+.preview-greeting {
+    color: #858B94;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+.preview-header h3 {
+    margin: 8px 0 0;
+    color: #17191D;
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.preview-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #DD88C1;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.preview-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.preview-card {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+    background: #FFFFFF;
+    border: 1px solid #E5EAF0;
+    border-radius: 12px;
+}
+
+.preview-card span {
+    color: #858B94;
+    font-size: 11px;
+}
+
+.preview-card strong {
+    color: #35465A;
+    font-size: 27px;
+    font-weight: 600;
+}
+
+.preview-lower {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 16px;
+}
+
+.preview-tasks,
+.preview-progress {
+    padding: 22px;
+    background: #FFFFFF;
+    border: 1px solid #E5EAF0;
+    border-radius: 12px;
+}
+
+.preview-tasks h4,
+.preview-progress h4 {
+    margin: 0 0 22px;
+    color: #35465A;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.preview-task {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    color: #626B76;
+    font-size: 11px;
+}
+
+.preview-task span {
+    width: 9px;
+    height: 9px;
+    border: 1.5px solid #89BC62;
+    border-radius: 3px;
+}
+
+.preview-progress {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.progress-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 105px;
+    height: 105px;
+    margin: 5px 0 15px;
+    border: 8px solid #89BC62;
+    border-right-color: #E8EDF2;
+    border-radius: 50%;
+}
+
+.progress-circle strong {
+    color: #35465A;
+    font-size: 21px;
+}
+
+.preview-progress > span {
+    color: #858B94;
+    font-size: 10px;
+}
+
+/* ===========================
    Responsive Navigation & Hero
 =========================== */
 
