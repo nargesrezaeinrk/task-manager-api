@@ -469,6 +469,138 @@ philosophy-content h2 {
 }
 
 /* ===========================
+   Planner Show Case
+=========================== */
+
+.planner-showcase {
+    padding: 130px 7% 150px;
+    background-color: #FFFFFF;
+}
+
+.planner-showcase-content {
+    max-width: 760px;
+    margin: 0 auto 65px;
+}
+
+.planner-showcase-content h2 {
+    margin: 0 0 20px;
+    color: #17191D;
+    font-size: clamp(38px, 5vw, 62px);
+    font-weight: 500;
+    letter-spacing: -1.8px;
+}
+
+.planner-showcase-content p {
+    max-width: 540px;
+    margin: 0 auto;
+    color: #858B94;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.planner-preview {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 38px;
+    box-sizing: border-box;
+    background-color: #F8F9FC;
+    border: 1px solid #E5EAF0;
+    border-radius: 18px;
+    box-shadow: 0 25px 70px rgba(50, 60, 75, 0.06);
+}
+
+.planner-preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 35px;
+}
+
+.planner-preview-header span {
+    color: #89BC62;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+.planner-preview-header h3 {
+    margin: 9px 0 0;
+    color: #17191D;
+    font-size: 23px;
+    font-weight: 600;
+}
+
+.planner-week-label {
+    padding: 9px 14px;
+    background-color: #EAF2E3;
+    border-radius: 8px;
+    color: #668C4A;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.planner-week-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.planner-day {
+    display: flex;
+    flex-direction: column;
+    min-height: 190px;
+    padding: 18px 18px;
+    background-color: #FFFFFF;
+    border: 1px solid #E5EAF0;
+    border-radius: 12px;
+}
+
+.planner-day-name {
+    color: #858B94;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.planner-day-number {
+    margin: 7px 0 22px;
+    color: #35465A;
+    font-size: 23px;
+    font-weight: 600;
+}
+
+.planner-event {
+    margin-bottom: 9px;
+    padding: 10px 8px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+planner-event.green {
+    background-color: #EDF4E8;
+    color: #668C4A;
+}
+
+.planner-event.blue {
+    background-color: #EAF0FA;
+    color: #6685AD;
+}
+
+.planner-event.pink {
+    background-color: #F8EDF5;
+    color: #B66B9D;
+}
+
+.planner-event.cream {
+    background-color: #F3F1E8;
+    color: #89836A;
+}
+
+/* ===========================
    Responsive Navigation & Hero
 =========================== */
 
