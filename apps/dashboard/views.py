@@ -5,6 +5,11 @@ from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.contrib.auth import update_session_auth_hash
 from django.views.decorators.http import require_POST
+from datetime import datetime, time, timedelta
+from django.db.models import Count, Q
+from django.db.models.functions import TruncDate
+from django.utils import timezone
+
 
 from apps.dashboard.forms import (
     ChangePasswordForm,
@@ -66,26 +71,160 @@ def logout_view(request):
     return redirect("dashboard")
 
 
-@login_required
+@login_required 
 def dashboard(request):
-    tasks = Task.objects.filter(
-        owner = request.user    
-    ).order_by("-created_at")
+    now = timezone.now()
+    today = timezone.localdate()
+    current_tz = timezone.get_current_timezone()
     
-    context = {
-        "tasks": tasks[:5],
-        "total_tasks": tasks.count(),
-        "todo_tasks": tasks.filter(
-            status=Task.Status.TODO
-        ).count(),
-        "in_progress_tasks": tasks.filter(
-            status = Task.Status.IN_PROGRESS    
-        ).count(),
-        "completed_tasks": tasks.filter(
+    today_start = timezone.make_aware(
+        datetime.combine(today, time.min),
+        current_tz,
+    )
+
+    tomorrow_start = today_start + timedelta(days=1)
+    week_start_date = today - timedelta(days=today.weekday())
+    next_week_start_date = week_start_date + timedelta(days=7)
+    
+    week_start = timezone.make_aware(
+        datetime.combine(week_start_date, time.min),
+        current_tz,
+    )
+    
+    next_week_start = timezone.make_aware(
+        datetime.combine(next_week_start_date, time.min),
+        current_tz,
+    )
+
+    user_tasks = Task.objects.filter(owner=request.user)
+
+    task_counts = user_tasks.aggregate(
+        total_tasks = Count("id"),
+        todo_tasks = Count(
+            "id",
+            filter=Q(status=Task.Status.TODO),
+        ),
+        in_progress_tasks=Count(
+            "id",
+            filter=Q(status=Task.Status.IN_PROGRESS),
+        ),
+        completed_tasks=Count(
+            "id",
+            filter=Q(status=Task.Status.COMPLETED),
+        ),
+    )
+
+    total_tasks = task_counts["total_tasks"]
+    completed_tasks = task_counts["completed_tasks"]
+
+    completion_percentage = (
+        round(completed_tasks/total_tasks * 100)
+        if total_tasks
+        else 0
+    )
+    
+    active_tasks = user_tasks.exclude(
+        status = Task.Status.COMPLETED,    
+    )
+
+    overdue_tasks = active_tasks.filter(
+        due_date__lt=now,    
+    ).order_by("due_date")
+
+    overdue_count = overdue_tasks.count()
+
+    due_today_count = active_tasks.filter(
+        due_date__gte=today_start,
+        due_date__lt=tomorrow_start,
+    ).count()
+
+    upcoming_tasks = active_tasks.filter(
+        due_date__gte=now,
+    ).order_by("due_date")[:4]
+
+    priority_breakdown = active_tasks.aggregate(
+        high=Count(
+            "id",
+            filter=Q(priority=Task.Priority.HIGH),
+        ),
+        medium=Count(
+            "id",
+            filter=Q(priority=Task.Priority.MEDIUM),
+        ),
+        low=Count(
+            "id",
+            filter=Q(priority=Task.Priority.LOW),
+        ),
+    )
+
+    completed_this_week = user_tasks.filter(
+        status=Task.Status.COMPLETED,
+        completed_at__gte=week_start,
+        completed_at__lt=next_week_start,
+    ).count()
+
+    daily_completions = (
+        user_tasks.filter(
             status=Task.Status.COMPLETED,
-        ).count()
+            completed_at__gte=week_start,
+            completed_at__lt=next_week_start,
+        )
+        .annotate(
+            day=TruncDate(
+                "completed_at",
+                tzinfo=current_tz,
+            )
+        )
+        .values("day")
+        .annotate(count=Count("id"))
+        .order_by("day")
+    )
+
+    completion_counts = {
+        item["day"]: item["count"]
+        for item in daily_completions
     }
     
+    max_weekly_completions = max(completion_counts.values(), default=0)
+
+    weekly_activity = [
+        {
+            "date": week_start_date + timedelta(days=i),
+            "label": (week_start_date + timedelta(days=i)).strftime("%a"),
+            "count": completion_counts.get(
+                week_start_date + timedelta(days=i),
+                0,
+            ),
+            "height_percentage": (
+                round(
+                    completion_counts.get(
+                        week_start_date + timedelta(days=i),
+                        0,
+                    ) / max_weekly_completions * 100
+                )
+                if max_weekly_completions
+                else 0
+            ),
+        }
+        for i in range(7)
+    ]
+
+    context = {
+        "tasks": user_tasks.order_by("-created_at")[:5],
+        "total_tasks": total_tasks,
+        "todo_tasks": task_counts["todo_tasks"],
+        "in_progress_tasks": task_counts["in_progress_tasks"],
+        "completed_tasks": completed_tasks,
+        "completion_percentage": completion_percentage,
+        "overdue_count": overdue_count,
+        "overdue_tasks": overdue_tasks[:3],
+        "due_today_count": due_today_count,
+        "upcoming_tasks": upcoming_tasks,
+        "priority_breakdown": priority_breakdown,
+        "completed_this_week": completed_this_week,
+        "weekly_activity": weekly_activity,
+    }
+
     return render(
         request,
         "dashboard/dashboard.html",

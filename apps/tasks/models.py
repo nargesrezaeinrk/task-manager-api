@@ -1,5 +1,6 @@
 from django.db import models
 from django.conf import settings
+from django.utils import timezone
 
 
 class Task(models.Model):
@@ -50,6 +51,7 @@ class Task(models.Model):
     due_date = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+    completed_at = models.DateTimeField(null=True, blank=True)
 
     labels = models.ManyToManyField(
         "Label",
@@ -57,6 +59,20 @@ class Task(models.Model):
         related_name="tasks",    
     )
 
+    def save(self, *args, **kwargs):
+        if self.status == self.Status.COMPLETED:
+            if self.completed_at is None:
+                self.completed_at = timezone.now()
+        else:
+            self.completed_at = None
+            
+        update_fields = kwargs.get("update_fields")
+        
+        if update_fields is not None:
+            kwargs["update_fields"] = set(update_fields) | {"completed_at"}
+
+        super().save(*args, **kwargs)
+        
     def __str__(self):
         return self.title
     
