@@ -104,6 +104,8 @@ class DashboardTests(TestCase):
         response = self.client.post(
             reverse("profile"),
             {
+                "username": self.user.username,
+                "email": self.user.email,
                 "first_name": "John",
                 "last_name": "Doe",
             },
