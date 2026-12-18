@@ -167,7 +167,7 @@
         {% else %}
         <div class="dashboard-empty-state">
             <h3>Nothing coming up</h3>
-            <p>You don't have any upcoming deadlines.</p>
+            <p>You don't have any upcoming deadlines or reminders.</p>
         </div>
         {% endif %}
     </section>
@@ -177,9 +177,6 @@
             <div>
                 <h2>Recent Tasks</h2>
             </div>
-            <a href="{% url 'task-list' %}" class="dashboard-view-all">
-                View All Tasks →
-            </a>
         </div>
 
         {% if tasks %}
@@ -200,7 +197,7 @@
 
                 <p class="dashboard-task-description">
                     {% if task.description %}
-                        {{ task.description|truncatewords:18 }}
+                    {{ task.description|truncatewords:18 }}
                     {% endif %}
                 </p>
 
@@ -240,6 +237,12 @@
             </a>
         </div>
         {% endif %}
+
+        <div class="dashboard-recent-footer">
+            <a href="{% url 'task-list' %}" class="dashboard-view-all">
+                View All Tasks →
+            </a>
+        </div>
     </section>
 
 </div>
