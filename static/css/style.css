@@ -598,7 +598,7 @@ main {
     height: var(--bar-height);
     min-height: 0;
     border-radius: 4px 4px 0 0;
-    transition: height 0.3s ease, background-color 0.2s ease;
+    transition: height 0.4s ease, background-color 0.2s ease;
 }
 
 .dashboard-activity-bar-zero {
@@ -617,6 +617,24 @@ main {
 
 .dashboard-activity-day:nth-child(3n) .dashboard-activity-bar {
     background: #E8C994;
+}
+
+.dashboard-activity-bar:not(.dashboard-activity-bar-zero) {
+    transform: scaleY(1);
+    transform-origin: bottom;
+}
+
+.dashboard-activity-card:hover .dashboard-activity-bar:not(.dashboard-activity-bar-zero) {
+    animation: activity-bar-grow 0.45s ease-out 1;
+}
+
+@keyframes activity-bar-grow {
+    0% {
+        transform: scaleY(0.02);
+    }
+    100% {
+        transform: scaleY(1);
+    }
 }
 
 .dashboard-activity-day:hover .dashboard-activity-bar {
