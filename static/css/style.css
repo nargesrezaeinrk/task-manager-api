@@ -323,19 +323,23 @@ main {
     font-weight: 700;
     text-decoration: none;
     white-space: nowrap;
-    box-shadow: 0 3px 0 #BD6D9F, 0 5px 12px rgba(190, 109, 159, 0.16);
-    transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+    box-sizing: border-box;
+    box-shadow:
+        3px 3px 0 #BD6D9F,
+        0 5px 12px rgba(190, 109, 159, 0.16);
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease,
+        background-color 0.15s ease;
 }
 
 .dashboard-create-button:hover {
     background: #D47BB5;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 0 #BD6D9F, 0 7px 14px rgba(190, 109, 159, 0.2);
+    transform: translateY(2px);
 }
 
 .dashboard-create-button:active {
     transform: translateY(2px);
-    box-shadow: 0 1px 0 #BD6D9F;
 }
 
 .dashboard-create-button span {
@@ -376,12 +380,12 @@ main {
 }
 
 .dashboard-stat-card {
-    position: relative;
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    justify-content: space-between;
     min-width: 0;
-    padding: 21px;
+    padding: 24px 20px;
+    gap: 12px;
     background: #FFFFFF;
     border: 1px solid #E5EAF0;
     border-radius: 13px;
@@ -389,16 +393,20 @@ main {
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
-    .dashboard-stat-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 18px rgba(65, 85, 110, 0.07);
-    }
+.dashboard-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(65, 85, 110, 0.07);
+}
 
 .dashboard-stat-icon {
-    width: 35px;
-    height: 35px;
-    margin-bottom: 17px;
-    border-radius: 10px;
+    display: grid;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    place-items: center;
+    flex-shrink: 0;
+    font-size: 15px;
+    font-weight: 500;
 }
 
 .stat-total-icon {
@@ -410,17 +418,16 @@ main {
 }
 
 .stat-progress-icon {
-    background: #EAF0F8;
+    background: #F8ECE7;
 }
 
 .stat-completed-icon {
-    background: #EAF3EC;
+    background: #E5F1EF;
 }
 
 .dashboard-stat-label {
-    margin-bottom: 9px;
-    color: #7B8798;
-    font-size: 12px;
+    color: #64748B;
+    font-size: 13px;
     font-weight: 600;
 }
 
@@ -702,43 +709,87 @@ main {
 
 .dashboard-task-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
 }
 
 .dashboard-task-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
     min-width: 0;
-    padding: 20px;
+    padding: 16px;
     border: 1px solid #E5EAF0;
     border-radius: 13px;
     background: #FFFFFF;
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
-    .dashboard-task-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 5px 18px rgba(65, 85, 110, 0.06);
-    }
+.dashboard-task-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(65, 85, 110, 0.06);
+}
 
-    .dashboard-task-card h3 {
-        margin: 0;
-        color: #35465A;
-        font-size: 14px;
-        font-weight: 700;
-        line-height: 1.5;
-    }
+.dashboard-task-card h3 {
+    margin: 0;
+    color: #35465A;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+}
 
-        .dashboard-task-card h3 a {
-            color: inherit;
-            text-decoration: none;
-        }
+.dashboard-task-card h3 a {
+    color: inherit;
+    text-decoration: none;
+}
 
-            .dashboard-task-card h3 a:hover {
-                color: #6685AD;
-            }
+.dashboard-task-card h3 a:hover {
+    color: #6685AD;
+}
+
+.dashboard-task-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.dashboard-task-title {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-task-edit {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    color: #7894B2;
+    border-radius: 8px;
+    transition:
+        color 0.15s ease,
+        background-color 0.15s ease;
+}
+
+.dashboard-task-edit-icon {
+    width: 16px;
+    height: 16px;
+    display: block;
+    background-color: #7894B2;
+    -webkit-mask: url("/static/icons/pencil-line.svg") center / contain no-repeat;
+    mask: url("/static/icons/pencil-line.svg") center / contain no-repeat;
+    transition: background-color 0.15s ease;
+}
+
+.dashboard-task-edit:hover {
+    color: #407ADD;
+    background-color: #F1F6FD;
+}
 
 .dashboard-task-description {
-    min-height: 40px;
+    min-height: 42px;
     margin: 13px 0 17px;
     color: #7B8798;
     font-size: 12px;
@@ -751,8 +802,18 @@ main {
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 10px;
+    margin-top: auto;
     padding-top: 13px;
     border-top: 1px solid #EDF0F4;
+}
+
+.dashboard-task-card-badges {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
 }
 
 .dashboard-empty-state {

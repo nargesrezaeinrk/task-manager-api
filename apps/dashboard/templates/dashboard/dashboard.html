@@ -31,31 +31,23 @@
         <div class="dashboard-overview-grid">
 
             <article class="dashboard-stat-card">
-                <span class="dashboard-stat-icon stat-total-icon"></span>
                 <span class="dashboard-stat-label">Total Tasks</span>
-                <strong>{{ total_tasks }}</strong>
-                <span class="dashboard-stat-detail">All your tasks</span>
+                <span class="dashboard-stat-icon stat-total-icon">{{ total_tasks }}</span>
             </article>
 
             <article class="dashboard-stat-card">
-                <span class="dashboard-stat-icon stat-todo-icon"></span>
                 <span class="dashboard-stat-label">To Do</span>
-                <strong>{{ todo_tasks }}</strong>
-                <span class="dashboard-stat-detail">Waiting to be started</span>
+                <span class="dashboard-stat-icon stat-todo-icon">{{ todo_tasks }}</span>
             </article>
 
             <article class="dashboard-stat-card">
-                <span class="dashboard-stat-icon stat-progress-icon"></span>
                 <span class="dashboard-stat-label">In Progress</span>
-                <strong>{{ in_progress_tasks }}</strong>
-                <span class="dashboard-stat-detail">Currently underway</span>
+                <span class="dashboard-stat-icon stat-progress-icon">{{ in_progress_tasks }}</span>
             </article>
 
             <article class="dashboard-stat-card">
-                <span class="dashboard-stat-icon stat-completed-icon"></span>
                 <span class="dashboard-stat-label">Completed</span>
-                <strong>{{ completed_tasks }}</strong>
-                <span class="dashboard-stat-detail">Tasks you've finished</span>
+                <span class="dashboard-stat-icon stat-completed-icon">{{ completed_tasks }}</span>
             </article>
 
         </div>
@@ -204,19 +196,29 @@
                             {{ task.title }}
                         </a>
                     </h3>
-                    <span class="priority-badge priority-{{ task.priority|lower }}">
-                        {{ task.get_priority_display }}
-                    </span>
+
+                    <a href="{% url 'edit-task' task.pk %}" class="dashboard-task-edit" aria-label="Edit task">
+                        <span class="dashboard-task-edit-icon"></span>
+                    </a>
                 </div>
 
                 <p class="dashboard-task-description">
-                    {{ task.description|default:"No description provided."|truncatewords:18 }}
+                    {% if task.description %}
+                        {{ task.description|truncatewords:18 }}
+                    {% endif %}
                 </p>
 
                 <div class="dashboard-task-meta">
-                    <span class="status-badge status-{{ task.status|lower }}">
-                        {{ task.get_status_display }}
-                    </span>
+                    <div class="dashboard-task-card-badges">
+                        <span class="priority-badge priority-{{ task.priority|lower }}">
+                            {{ task.get_priority_display }}
+                        </span>
+
+                        <span class="status-badge status-{{ task.status|lower }}">
+                            {{ task.get_status_display }}
+                        </span>
+                    </div>
+
                     {% if task.due_date %}
                     <span class="dashboard-task-due">
                         Due {{ task.due_date|date:"M d, Y" }}
