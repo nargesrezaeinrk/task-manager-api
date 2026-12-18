@@ -879,6 +879,17 @@ main {
     flex-wrap: wrap;
 }
 
+.dashboard-task-completed-date {
+    color: #7894B2;
+    font-size: 11px;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.dashboard-task-completed-date:hover {
+    color: #407ADD;
+}
+
 .dashboard-empty-state {
     padding: 38px 24px;
     border: 1px solid #E5EAF0;

@@ -17,6 +17,7 @@ from apps.dashboard.forms import (
     ProfileForm,
     RegistrationForm,
     TaskForm,
+    TaskEditForm,
 )
 
 from apps.tasks.models import Task
@@ -285,7 +286,7 @@ def edit_task(request, pk):
     )
     
     if request.method=="POST":
-        form = TaskForm(
+        form = TaskEditForm(
             request.POST,
             instance=task,
             user=request.user,
@@ -304,7 +305,7 @@ def edit_task(request, pk):
                 pk=task.pk
             )
     else:
-        form = TaskForm(
+        form = TaskEditForm(
             instance=task,
             user=request.user,
         )

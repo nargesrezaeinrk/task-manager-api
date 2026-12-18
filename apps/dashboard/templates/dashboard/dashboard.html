@@ -231,6 +231,13 @@
                         </span>
                     </div>
 
+                    {% if task.status == "COMPLETED" and task.completed_at %}
+                    <a href="{% url 'edit-task' task.pk %}"
+                       class="dashboard-task-completed-date">
+                        Completed on {{ task.completed_at|date:"M j, Y" }}
+                    </a>
+                    {% endif %}
+
                     {% if task.due_date %}
                     <span class="dashboard-task-due">
                         Due {{ task.due_date|date:"M d, Y" }}

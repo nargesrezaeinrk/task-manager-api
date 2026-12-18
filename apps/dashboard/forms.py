@@ -38,6 +38,29 @@ class TaskForm(forms.ModelForm):
         )
 
 
+class TaskEditForm(TaskForm):
+    completed_at = forms.DateTimeField(
+        required=False,
+        input_formats=["%Y-%m-%dT%H:%M"],
+        widget=forms.DateTimeInput(
+            format="%Y-%m-%dT%H:%M",
+            attrs={
+                "type": "datetime-local",
+            },
+        ),
+        label="Completed on",
+    )
+    
+    class Meta(TaskForm.Meta):
+        fields = TaskForm.Meta.fields + ("completed_at",)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        if self.instance.status != Task.Status.COMPLETED:
+            self.fields.pop("completed_at")
+
+
 class LoginForm(forms.Form):
     email = forms.EmailField()
     password = forms.CharField(
