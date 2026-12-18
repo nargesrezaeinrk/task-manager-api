@@ -98,7 +98,9 @@
                         <div class="dashboard-completed-weekly-tasks">
                             {{ completed_this_week }}
                         </div>
-                        <p>tasks completed this week</p>
+                        <p>
+                            task{% if completed_this_week != 1 %}s{% endif %} completed this week
+                        </p>
                     </div>
                 </div>
 
