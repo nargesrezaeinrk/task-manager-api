@@ -90,11 +90,21 @@
         </article>
 
         <article class="dashboard-activity-card">
+
             <div class="dashboard-card-heading">
                 <div>
-                    <h2>Weekly Activity</h2>
-                    <p>Your task completion over the week.</p>
+                    <h2>Weekly Activity Feed</h2>
+                    <div class="dashboard-weekly-summary">
+                        <div class="dashboard-completed-weekly-tasks">
+                            {{ completed_this_week }}
+                        </div>
+                        <p>tasks completed this week</p>
+                    </div>
                 </div>
+
+                <span class="dashboard-weekly-date">
+                    {{ week_start_date|date:"M j" }} – {{ week_end_date|date:"M j, Y" }}
+                </span>
             </div>
 
             <div class="dashboard-activity-chart">
@@ -102,7 +112,7 @@
                 <div class="dashboard-activity-day">
                     <span class="dashboard-activity-count">{{ day.count }}</span>
                     <div class="dashboard-activity-bar-area">
-                        <div class="dashboard-activity-bar"
+                        <div class="dashboard-activity-bar{% if day.count == 0 %} dashboard-activity-bar-zero{% endif %}"
                              style="--bar-height: {{ day.height_percentage }}%;">
                         </div>
                     </div>

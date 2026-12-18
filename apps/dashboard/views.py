@@ -223,6 +223,8 @@ def dashboard(request):
         "priority_breakdown": priority_breakdown,
         "completed_this_week": completed_this_week,
         "weekly_activity": weekly_activity,
+        "week_start_date": week_start_date,
+        "week_end_date": next_week_start - timedelta(days=1),
     }
 
     return render(
