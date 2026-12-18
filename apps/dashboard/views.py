@@ -283,7 +283,11 @@ def edit_task(request, pk):
     )
     
     if request.method=="POST":
-        form = TaskForm(request.POST, instance=task)
+        form = TaskForm(
+            request.POST,
+            instance=task,
+            user=request.user,
+        )
         
         if form.is_valid():
             form.save()
@@ -298,7 +302,10 @@ def edit_task(request, pk):
                 pk=task.pk
             )
     else:
-        form = TaskForm(instance=task)
+        form = TaskForm(
+            instance=task,
+            user=request.user,
+        )
         
     return render(
         request,
