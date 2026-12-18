@@ -9,8 +9,9 @@
 
     <section class="dashboard-welcome">
         <div class="dashboard-welcome-content">
-            <span class="dashboard-eyebrow">YOUR PERSONAL WORKSPACE</span>
-            <h1>Welcome back!</h1>
+            <h1>
+                Welcome back, {% firstof request.user.first_name request.user.username %}!
+            </h1>
             <p>Let's make today count.</p>
         </div>
 
