@@ -12,7 +12,6 @@
             <h1>
                 Welcome back, {% firstof request.user.first_name request.user.username %}!
             </h1>
-            <p>Let's make today count.</p>
         </div>
 
         <a href="{% url 'create-task' %}" class="dashboard-create-button">
@@ -22,11 +21,7 @@
     </section>
 
     <section class="dashboard-section">
-        <div class="dashboard-section-heading">
-            <div>
-                <h2>Overview</h2>
-            </div>
-        </div>
+        <div class="dashboard-section-heading"></div>
 
         <div class="dashboard-overview-grid">
 
@@ -59,13 +54,12 @@
             <div class="dashboard-card-heading">
                 <div>
                     <h2>Your Progress</h2>
-                    <p>Every completed task is a step forward.</p>
                 </div>
             </div>
 
             <div class="dashboard-progress-content">
                 <div class="dashboard-progress-ring"
-                     style="--progress: {{ completion_percentage }};">
+                     style="--target-progress: {{ completion_percentage }};">
                     <div class="dashboard-progress-inner">
                         <strong>{{ completion_percentage }}%</strong>
                         <span>Completed</span>
@@ -149,16 +143,7 @@
     </section>
 
     <section class="dashboard-section">
-        <div class="dashboard-section-heading dashboard-list-heading">
-            <div>
-                <h2>Upcoming Deadlines</h2>
-                <p>Keep an eye on what's coming next.</p>
-            </div>
-            <a href="{% url 'task-list' %}" class="dashboard-view-all">
-                View All Tasks →
-            </a>
-        </div>
-
+        
         {% if upcoming_tasks %}
         <div class="dashboard-upcoming-list">
             {% for task in upcoming_tasks %}
@@ -191,7 +176,6 @@
         <div class="dashboard-section-heading dashboard-list-heading">
             <div>
                 <h2>Recent Tasks</h2>
-                <p>Your latest tasks, all in one place.</p>
             </div>
             <a href="{% url 'task-list' %}" class="dashboard-view-all">
                 View All Tasks →

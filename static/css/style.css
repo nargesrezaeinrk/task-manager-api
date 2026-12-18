@@ -289,15 +289,9 @@ main {
 .dashboard-welcome h1 {
     margin: 0;
     color: #263B56;
-    font-size: 29px;
+    font-size: 27px;
     font-weight: 700;
     letter-spacing: -0.8px;
-}
-
-.dashboard-welcome p {
-    margin: 0;
-    color: #7B8798;
-    font-size: 14px;
 }
 
 .dashboard-create-button {
@@ -370,7 +364,7 @@ main {
 
 .dashboard-section-heading,
 .dashboard-card-heading {
-    margin-bottom: 18px;
+    margin-bottom: 30px;
 }
 
 .dashboard-section-heading h2,
@@ -485,7 +479,7 @@ main {
 .dashboard-progress-card,
 .dashboard-activity-card {
     min-width: 0;
-    padding: 24px;
+    padding: 24px 24px;
     background: #FFFFFF;
     border: 1px solid #E5EAF0;
     border-radius: 14px;
@@ -496,18 +490,18 @@ main {
     display: flex;
     align-items: center;
     justify-content: space-around;
-    gap: 24px;
-    padding: 12px 0 4px;
+    gap: 20px;
+    padding: 12px 0 2px;
 }
 
 .dashboard-progress-ring {
-    --progress: 0;
+    --progress: var(--target-progress, 0);
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 142px;
-    height: 142px;
+    width: 132px;
+    height: 132px;
     flex-shrink: 0;
     border-radius: 50%;
     background: conic-gradient( #89BC62 calc(var(--progress) * 1%), #EDF1EB 0 );
@@ -518,54 +512,74 @@ main {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    width: 116px;
-    height: 116px;
+    width: 108px;
+    height: 108px;
     border-radius: 50%;
     background: #FFFFFF;
 }
 
-    .dashboard-progress-inner strong {
-        color: #35465A;
-        font-size: 27px;
-        font-weight: 700;
+.dashboard-progress-inner strong {
+    color: #35465A;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.dashboard-progress-inner span {
+    margin-top: 3px;
+    color: #8A96A6;
+    font-size: 10px;
+}
+
+.dashboard-progress-card:hover .dashboard-progress-ring {
+    animation: progress-ring-fill 0.8s ease-out 1;
+}
+
+@property --progress {
+    syntax: "<number>";
+    initial-value: 0;
+    inherits: false;
+}
+
+@keyframes progress-ring-fill {
+    from {
+        --progress: 0;
     }
 
-    .dashboard-progress-inner span {
-        margin-top: 3px;
-        color: #8A96A6;
-        font-size: 10px;
+    to {
+        --progress: var(--target-progress);
     }
+}
 
 .dashboard-progress-details {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 14px;
 }
 
-    .dashboard-progress-details div {
-        display: flex;
-        flex-direction: column;
-        gap: 3px;
-    }
+.dashboard-progress-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
 
-    .dashboard-progress-details strong {
-        color: #35465A;
-        font-size: 17px;
-        font-weight: 700;
-    }
+.dashboard-progress-details strong {
+    color: #35465A;
+    font-size: 17px;
+    font-weight: 700;
+}
 
-    .dashboard-progress-details span {
-        color: #8A96A6;
-        font-size: 11px;
-    }
+.dashboard-progress-details span {
+    color: #8A96A6;
+    font-size: 11px;
+}
 
 .dashboard-activity-chart {
     display: flex;
     align-items: stretch;
     justify-content: space-around;
     gap: 12px;
-    height: 180px;
-    padding-top: 12px;
+    height: 165px;
+    padding-top: 8px;
 }
 
 .dashboard-activity-day {
@@ -588,7 +602,7 @@ main {
     align-items: flex-end;
     justify-content: center;
     width: 100%;
-    height: 125px;
+    height: 112px;
     padding: 0 5px;
 }
 
