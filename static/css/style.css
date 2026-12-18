@@ -404,6 +404,7 @@ main {
 
 .dashboard-stat-card:hover {
     transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(53, 70, 90, 0.065);
 }
 
 .dashboard-stat-icon {
@@ -485,18 +486,15 @@ main {
 
 .dashboard-empty-state,
 .dashboard-welcome,
-.dashboard-stat-card,
 .dashboard-progress-card,
-.dashboard-activity-card,
-.dashboard-recent-section {
+.dashboard-activity-card {
     box-shadow: 0 2px 6px rgba(53, 70, 90, 0.035);
-    transition: box-shadow 0.25s ease;
+    transition: transform 0.5s ease, box-shadow 0.2s ease;
 }
 
-.dashboard-stat-card:hover,
 .dashboard-progress-card:hover,
-.dashboard-activity-card:hover,
-.dashboard-recent-section:hover {
+.dashboard-activity-card:hover {
+    transform: translateY(-2px);
     box-shadow: 0 4px 10px rgba(53, 70, 90, 0.065);
 }
 
@@ -733,16 +731,8 @@ main {
     background: #FFFFFF;
     border: 1px solid #E1E7EF;
     border-radius: 14px;
-    box-shadow:
-        0 2px 5px rgba(53, 70, 90, 0.035),
-        0 6px 16px rgba(53, 70, 90, 0.045);
+    box-shadow: 0 2px 6px rgba(53, 70, 90, 0.035);
     transition: box-shadow 0.25s ease, transform 0.25s ease;
-}
-
-.dashboard-recent-section:hover {
-    box-shadow:
-        0 4px 9px rgba(53, 70, 90, 0.045),
-        0 10px 22px rgba(53, 70, 90, 0.075);
 }
 
 .dashboard-list-heading {
