@@ -424,6 +424,21 @@ main {
     flex-shrink: 0;
     font-size: 15px;
     font-weight: 500;
+    backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+.dashboard-stat-card:hover .dashboard-stat-icon {
+    animation: stat-icon-pulse 0.4s ease-in-out 1;
+}
+
+@keyframes stat-icon-pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.04);
+    }
 }
 
 .stat-total-icon {
