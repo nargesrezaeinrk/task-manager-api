@@ -910,11 +910,6 @@ main {
     font-size: 12px;
 }
 
-.status-todo {
-    background-color: #F8EAF2;
-    color: #A45D86;
-}
-
 /*  ===========================
      Empty state
    ======================== */
@@ -1134,35 +1129,35 @@ main {
 }
 
 .priority-high {
-    background-color: #FFCDD2;
-    color: #B00020;
+    background-color: #F5E5EA;
+    color: #a30b37;
 }
 
 .priority-medium {
-    background-color: #FFE0B2;
-    color: #A34200;
+    background-color: #F6E5F4;
+    color: #98478F;
 }
 
 .priority-low {
-    background-color: #C8E6C9;
-    color: #176B35;
+    background-color: #D5E2D0;
+    color: #313628;
 }
 
 /* Status badges */
 
 .status-todo {
-    background-color: #EEF1F5;
-    color: #64748B;
+    background-color: #E8EDFC;
+    color: #5e7ce2;
 }
 
 .status-in_progress {
-    background-color: #E8EEF5;
-    color: #52789F;
+    background-color: #E0EEEE;
+    color: #1a5e63;
 }
 
 .status-completed {
-    background-color: #E8F2EC;
-    color: #548267;
+    background-color: #E3ECE8;
+    color: #506C64;
 }
 
 /* Due date */
