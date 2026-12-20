@@ -11,11 +11,8 @@
 {% block content %}
 
 <div class="task-page">
-
-    <!-- Main content-->
     <div class="task-main">
 
-        <!-- Page heading -->
         <div class="task-list-header">
             <div>
                 <h1>My Tasks</h1>
@@ -31,13 +28,12 @@
 
         <div class="task-content-layout">
 
-            <!-- Task cards -->
             <section class="task-list-grid">
 
                 {% for task in tasks %}
 
                 <article class="task-list-card {% if task.status == 'COMPLETED' %}task-completed{% endif %}">
-                    <!-- Card header -->
+
                     <div class="task-card-top">
 
                         <div class="task-card-heading">
@@ -52,56 +48,50 @@
                             </span>
                         </div>
 
-                        <div class="task-card-top-right">
-                            <span class="priority-badge priority-{{ task.priority|lower }}">
-                                {{ task.get_priority_display }}
-                            </span>
+                        <div class="task-card-actions">
+                            <a href="{% url 'edit-task' task.pk %}"
+                               aria-label="Edit task">✎</a>
 
-                            <div class="task-card-actions">
-                                <a href="{% url 'edit-task' task.pk %}"
-                                   aria-label="Edit task">✎</a>
-
-                                <a href="{% url 'delete-task' task.pk %}"
-                                   aria-label="Delete task">⌫</a>
-                            </div>
+                            <a href="{% url 'delete-task' task.pk %}"
+                               aria-label="Delete task">⌫</a>
                         </div>
+                    </div>
 
+                    <div class="task-card-badges">
+                        <span class="status-badge status-{{ task.status|lower }}">
+                            {% if task.status == "TODO" %}To Do{% elif task.status == "IN_PROGRESS" %}In Progress{% else %}Completed{% endif %}
+                        </span>
+                        <span class="priority-badge priority-{{ task.priority|lower }}">
+                            {{ task.get_priority_display }} Priority
+                        </span>
                     </div>
 
                     <div class="task-card-divider"></div>
 
-                    <!-- Description -->
                     <p class="task-card-description">
-                        {{ task.description|default:"No description provided."|truncatewords:20 }}
+                        {{ task.description|default:"No description provided."|truncatewords:24 }}
                     </p>
 
-                    <!-- Due date -->
                     {% if task.due_date %}
-                    <span class="task-due-date">
-                        Due {{ task.due_date|date:"M d, Y" }}
-                    </span>
+                    <div class="task-card-due {% if task.due_date < now and task.status != 'COMPLETED' %}task-card-due-overdue{% endif %}">
+                        <span class="task-due-icon">◷</span>
+                        <span>
+                            {% if task.due_date < now and task.status != "COMPLETED" %}
+                            Overdue · {{ task.due_date|date:"M d, Y" }}
+                            {% else %}
+                            Due {{ task.due_date|date:"M d, Y" }}
+                            {% endif %}
+                        </span>
+                    </div>
                     {% endif %}
 
-                    <!-- Completion progress -->
                     <div class="task-progress-section">
                         <div class="task-progress-labels">
+                            <span>Progress</span>
                             <span>
-                                {% if task.status == "COMPLETED" %}
-                                Completed
-                                {% elif task.status == "IN_PROGRESS" %}
-                                In Progress
-                                {% else %}
-                                Not Started
-                                {% endif %}
-                            </span>
-
-                            <span>
-                                {% if task.status == "COMPLETED" %}
-                                100%
-                                {% elif task.status == "IN_PROGRESS" %}
-                                50%
-                                {% else %}
-                                0%
+                                {% if task.status == "COMPLETED" %}100%
+                                {% elif task.status == "IN_PROGRESS" %}50%
+                                {% else %}0%
                                 {% endif %}
                             </span>
                         </div>
@@ -120,7 +110,6 @@
 
                     </div>
 
-                    <!-- Card footer -->
                     <div class="task-card-footer">
 
                         {% if task.status != "COMPLETED" %}
@@ -153,30 +142,38 @@
 
             </section>
 
-            <!-- Overdue section -->
             <aside class="overdue-section">
-                <h2>Overdue</h2>
+                <div class="overdue-heading">
+                    <div>
+                        <h2>Overdue</h2>
+                        <p>Tasks that need attention</p>
+                    </div>
+                    <span class="overdue-heading-icon">!</span>
+                </div>
 
                 <div class="overdue-list">
                     {% for task in tasks %}
                     {% if task.due_date and task.due_date < now and task.status != "COMPLETED" %}
                     <a href="{% url 'task-detail' task.pk %}"
                        class="overdue-item">
-                        {{ task.title }}
-                        <span>{{ task.due_date|date:"M d" }}</span>
+                        <span class="overdue-item-title">{{ task.title }}</span>
+                        <span class="overdue-item-date">{{ task.due_date|date:"M d" }}</span>
                     </a>
                     {% endif %}
                     {% endfor %}
                 </div>
             </aside>
+
         </div>
 
         {% else %}
 
-        <div class="empty-state">
-            <p>You don't have any tasks yet.</p>
+        <div class="task-empty-state">
+            <div class="task-empty-icon">✓</div>
+            <h2>Your task list is clear</h2>
+            <p>You haven't added any tasks yet. Create your first task and start making progress.</p>
             <a href="{% url 'create-task' %}" class="create-task-button">
-                ＋ Create your first task
+                <span>+</span> Create your first task
             </a>
         </div>
 
@@ -184,4 +181,5 @@
 
     </div>
 </div>
+
 {% endblock %}
