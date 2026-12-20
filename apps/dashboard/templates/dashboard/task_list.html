@@ -14,11 +14,7 @@
     <div class="task-main">
 
         <div class="task-list-header">
-            <div>
-                <h1>My Tasks</h1>
-                <p>Keep track of what matters.</p>
-            </div>
-
+            <h1>My Tasks</h1>
             <a href="{% url 'create-task' %}" class="create-task-button">
                 <span>＋</span> Create New Task
             </a>
@@ -50,10 +46,16 @@
 
                         <div class="task-card-actions">
                             <a href="{% url 'edit-task' task.pk %}"
-                               aria-label="Edit task">✎</a>
+                               class="task-card-action edit-task-action"
+                               aria-label="Edit task">
+                                <span class="task-card-action-icon edit-task-icon"></span>
+                            </a>
 
                             <a href="{% url 'delete-task' task.pk %}"
-                               aria-label="Delete task">⌫</a>
+                               class="task-card-action delete-task-action"
+                               aria-label="Delete task">
+                                <span class="task-card-action-icon delete-task-icon"></span>
+                            </a>
                         </div>
                     </div>
 
@@ -62,7 +64,7 @@
                             {% if task.status == "TODO" %}To Do{% elif task.status == "IN_PROGRESS" %}In Progress{% else %}Completed{% endif %}
                         </span>
                         <span class="priority-badge priority-{{ task.priority|lower }}">
-                            {{ task.get_priority_display }} Priority
+                            {{ task.get_priority_display }}
                         </span>
                     </div>
 
@@ -148,7 +150,7 @@
                         <h2>Overdue</h2>
                         <p>Tasks that need attention</p>
                     </div>
-                    <span class="overdue-heading-icon">!</span>
+                    <span class="overdue-heading-icon"></span>
                 </div>
 
                 <div class="overdue-list">

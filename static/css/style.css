@@ -995,21 +995,29 @@ main {
     align-items: center;
     justify-content: space-between;
     gap: 24px;
-    margin-bottom: 34px;
+    margin-bottom: 30px;
 }
 
 .task-list-header h1 {
-    margin: 10px 0 8px;
-    color: #263B56;
-    font-size: 27px;
-    font-weight: 700;
+    position: relative;
+    margin: 0;
+    padding-left: 14px;
+    color: #1F2421;
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.3;
     letter-spacing: -0.7px;
 }
 
-.task-list-header p {
-    margin: 0;
-    color: #64748B;
-    font-size: 14px;
+.task-list-header h1::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 5px;
+    bottom: 5px;
+    width: 3px;
+    border-radius: 3px;
+    background-color: #89BC62;
 }
 
 /* Create task button */
@@ -1137,34 +1145,49 @@ main {
 .task-card-actions {
     display: flex;
     align-items: center;
-    gap: 5px;
-    flex-shrink: 0;
+    gap: 8px;
 }
 
-.task-card-actions a {
+.task-card-action {
+    display: grid;
+    place-items: center;
     width: 30px;
     height: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    flex-shrink: 0;
     border-radius: 8px;
-    color: #8492A6;
-    font-size: 17px;
-    text-decoration: none;
-    transition:
-        background-color 0.2s ease,
-        color 0.2s ease;
+    transition: background-color 0.15s ease;
 }
 
-.task-card-actions a:hover {
-    background: #E8EEF5;
-    color: #405F80;
+.task-card-action-icon {
+    display: block;
+    width: 16px;
+    height: 16px;
+    background-color: #7894B2;
+    transition: background-color 0.15s ease;
 }
 
-.task-card-actions a:last-child:hover {
-    background: #F9ECE9;
-    color: #B45F56;
+.edit-task-icon {
+    -webkit-mask: url("/static/icons/pencil-line.svg") center / contain no-repeat;
+    mask: url("/static/icons/pencil-line.svg") center / contain no-repeat;
 }
+
+.delete-task-icon {
+    -webkit-mask: url("/static/icons/eraser.svg") center / contain no-repeat;
+    mask: url("/static/icons/eraser.svg") center / contain no-repeat;
+}
+
+.edit-task-action:hover {
+    background-color: #F1F6FD;
+}
+
+.delete-task-action:hover {
+    background-color: #F9ECE9;
+}
+
+.delete-task-action:hover .task-card-action-icon {
+    background-color: #B45F56;
+}
+
 
 /* Status and priority badges */
 
@@ -1367,15 +1390,25 @@ main {
 }
 
 .task-completed .task-card-heading h2 a {
-    color: #687B75;
+    color: #687386;
 }
 
 .task-completed .task-card-description {
-    color: #84918D;
+    color: #687386;
 }
 
 .task-completed .task-card-divider {
     background: #E8EEEB;
+}
+
+.task-completed .status-badge,
+.task-completed .priority-badge {
+    background-color: #D9DDE5;
+    color: #687386;
+}
+
+.task-completed .task-progress-fill {
+    background-color: #929BA9;
 }
 
 /* Undo completion */
@@ -1411,14 +1444,19 @@ main {
 /* Overdue panel */
 
 .overdue-section {
-    position: sticky;
-    top: 92px;
-    min-width: 0;
-    padding: 21px;
-    border: 1px solid #E8E5E5;
-    border-radius: 14px;
+    padding: 20px;
+    border: none;
+    border-radius: 12px;
     background: #FFFFFF;
-    box-shadow: 0 2px 7px rgba(38, 59, 86, 0.035);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.overdue-section:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 3px 8px rgba(180, 95, 86, 0.06),
+        0 9px 18px rgba(180, 95, 86, 0.10),
+        0 15px 28px rgba(53, 70, 90, 0.08);
 }
 
 .overdue-heading {
@@ -1443,17 +1481,28 @@ main {
 }
 
 .overdue-heading-icon {
-    width: 28px;
-    height: 28px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
     flex-shrink: 0;
-    border-radius: 9px;
-    background: #F8E9E7;
-    color: #B45F56;
-    font-size: 14px;
-    font-weight: 800;
+    border-radius: 8px;
+    background-color: transparent;
+    transition: background-color 0.2s ease;
+}
+
+.overdue-heading-icon::before {
+    content: "";
+    display: block;
+    width: 19px;
+    height: 19px;
+    background-color: #B45F56;
+    -webkit-mask: url("/static/icons/clock-exclamation-point.svg") center / contain no-repeat;
+    mask: url("/static/icons/clock-exclamation-point.svg") center / contain no-repeat;
+}
+
+.overdue-section:hover .overdue-heading-icon {
+    background-color: #F9ECE9;
 }
 
 .overdue-list {
