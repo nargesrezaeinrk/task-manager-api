@@ -1020,6 +1020,35 @@ main {
     background-color: #89BC62;
 }
 
+.organize-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 18px;
+    border: 1px solid #DDE4EC;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    color: #64748B;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.organize-button:hover {
+    background-color: #F5F8FF;
+    border-color: #A9B8E8;
+    color: #5489E8;
+}
+
+.organize-button.organize-active {
+    background-color: #E8F0FC;
+    border-color: #A9B8E8;
+    color: #5489E8;
+}
+
 /* Create task button */
 
 .create-task-button {
@@ -1072,6 +1101,18 @@ main {
     grid-template-columns: minmax(0, 1fr) 260px;
     align-items: start;
     gap: 24px;
+}
+
+/* Tool bar */
+
+.task-list-area {
+    min-width: 0;
+}
+
+.task-list-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 16px;
 }
 
 /* Task card grid */

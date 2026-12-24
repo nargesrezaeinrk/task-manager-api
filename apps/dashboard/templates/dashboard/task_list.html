@@ -24,82 +24,91 @@
 
         <div class="task-content-layout">
 
-            <section class="task-list-grid">
+            <div class="task-list-area">
 
-                {% for task in tasks %}
+                <div class="task-list-toolbar">
+                    <a href="{% if organize %}{% url 'task-list' %}{% else %}?organize=true{% endif %}"
+                       class="organize-button {% if organize %}organize-active{% endif %}">
+                        {% if organize %}Organized{% else %}Organize{% endif %}
+                    </a>
+                </div>
 
-                <article class="task-list-card {% if task.status == 'COMPLETED' %}task-completed{% endif %}">
+                <section class="task-list-grid">
 
-                    <div class="task-card-top">
+                    {% for task in tasks %}
 
-                        <div class="task-card-heading">
-                            <h2>
-                                <a href="{% url 'task-detail' task.pk %}">
-                                    {{ task.title }}
+                    <article class="task-list-card {% if task.status == 'COMPLETED' %}task-completed{% endif %}">
+
+                        <div class="task-card-top">
+
+                            <div class="task-card-heading">
+                                <h2>
+                                    <a href="{% url 'task-detail' task.pk %}">
+                                        {{ task.title }}
+                                    </a>
+                                </h2>
+
+                                <span class="task-updated">
+                                    {{ task.updated_at|date:"M d, Y" }}
+                                </span>
+                            </div>
+
+                            <div class="task-card-actions">
+                                <a href="{% url 'edit-task' task.pk %}"
+                                   class="task-card-action edit-task-action"
+                                   aria-label="Edit task">
+                                    <span class="task-card-action-icon edit-task-icon"></span>
                                 </a>
-                            </h2>
 
-                            <span class="task-updated">
-                                {{ task.updated_at|date:"M d, Y" }}
+                                <a href="{% url 'delete-task' task.pk %}"
+                                   class="task-card-action delete-task-action"
+                                   aria-label="Delete task">
+                                    <span class="task-card-action-icon delete-task-icon"></span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="task-card-badges">
+                            <span class="status-badge status-{{ task.status|lower }}">
+                                {% if task.status == "TODO" %}To Do{% elif task.status == "IN_PROGRESS" %}In Progress{% else %}Completed{% endif %}
+                            </span>
+                            <span class="priority-badge priority-{{ task.priority|lower }}">
+                                {{ task.get_priority_display }}
                             </span>
                         </div>
 
-                        <div class="task-card-actions">
-                            <a href="{% url 'edit-task' task.pk %}"
-                               class="task-card-action edit-task-action"
-                               aria-label="Edit task">
-                                <span class="task-card-action-icon edit-task-icon"></span>
-                            </a>
+                        <div class="task-card-divider"></div>
 
-                            <a href="{% url 'delete-task' task.pk %}"
-                               class="task-card-action delete-task-action"
-                               aria-label="Delete task">
-                                <span class="task-card-action-icon delete-task-icon"></span>
-                            </a>
-                        </div>
-                    </div>
+                        <p class="task-card-description">
+                            {{ task.description|default:"No description provided."|truncatewords:24 }}
+                        </p>
 
-                    <div class="task-card-badges">
-                        <span class="status-badge status-{{ task.status|lower }}">
-                            {% if task.status == "TODO" %}To Do{% elif task.status == "IN_PROGRESS" %}In Progress{% else %}Completed{% endif %}
-                        </span>
-                        <span class="priority-badge priority-{{ task.priority|lower }}">
-                            {{ task.get_priority_display }}
-                        </span>
-                    </div>
-
-                    <div class="task-card-divider"></div>
-
-                    <p class="task-card-description">
-                        {{ task.description|default:"No description provided."|truncatewords:24 }}
-                    </p>
-
-                    {% if task.due_date %}
-                    <div class="task-card-due {% if task.due_date < now and task.status != 'COMPLETED' %}task-card-due-overdue{% endif %}">
-                        <span class="task-due-icon">◷</span>
-                        <span>
-                            {% if task.due_date < now and task.status != "COMPLETED" %}
-                            Overdue · {{ task.due_date|date:"M d, Y" }}
-                            {% else %}
-                            Due {{ task.due_date|date:"M d, Y" }}
-                            {% endif %}
-                        </span>
-                    </div>
-                    {% endif %}
-
-                    <div class="task-progress-section">
-                        <div class="task-progress-labels">
-                            <span>Progress</span>
+                        {% if task.due_date %}
+                        <div class="task-card-due {% if task.due_date < now and task.status != 'COMPLETED' %}task-card-due-overdue{% endif %}">
+                            <span class="task-due-icon">◷</span>
                             <span>
-                                {% if task.status == "COMPLETED" %}100%
-                                {% elif task.status == "IN_PROGRESS" %}50%
-                                {% else %}0%
+                                {% if task.due_date < now and task.status != "COMPLETED" %}
+                                Overdue · {{ task.due_date|date:"M d, Y" }}
+                                {% else %}
+                                Due {{ task.due_date|date:"M d, Y" }}
                                 {% endif %}
                             </span>
                         </div>
+                        {% endif %}
 
-                        <div class="task-progress-bar">
-                            <div class="task-progress-fill
+                        <div class="task-progress-section">
+                            <div class="task-progress-labels">
+                                <span>Progress</span>
+                                <span>
+                                    {% if task.status == "COMPLETED" %}100%
+                                    {% elif task.status == "IN_PROGRESS" %}50%
+                                    {% else %}0%
+                                    {% endif %}
+                                </span>
+                            </div>
+
+                            <div class="task-progress-bar">
+                                <div class="task-progress-fill
                                         {% if task.status == 'COMPLETED' %}
                                             progress-completed
                                         {% elif task.status == 'IN_PROGRESS' %}
@@ -107,81 +116,82 @@
                                         {% else %}
                                             progress-not-started
                                         {% endif %}">
+                                </div>
                             </div>
+
                         </div>
 
-                    </div>
+                        <div class="task-card-footer">
 
-                    <div class="task-card-footer">
+                            {% if task.status != "COMPLETED" %}
+                            <form method="post" action="{% url 'complete-task' task.pk %}">
+                                {% csrf_token %}
+                                <button type="submit" class="done-button task-detail-done">
+                                    Mark as Completed
+                                </button>
+                            </form>
+                            {% else %}
+                            <span class="completed-label">✓ Completed</span>
 
-                        {% if task.status != "COMPLETED" %}
-                        <form method="post" action="{% url 'complete-task' task.pk %}">
-                            {% csrf_token %}
-                            <button type="submit" class="done-button task-detail-done">
-                                Mark as Completed
-                            </button>
-                        </form>
-                        {% else %}
-                        <span class="completed-label">✓ Completed</span>
+                            {% if task.previous_status %}
+                            <form method="POST" action="{% url 'undo-complete-task' task.pk %}">
+                                {% csrf_token %}
+                                <button type="submit"
+                                        class="undo-button"
+                                        title="Undo completion"
+                                        aria-label="Undo completion">
+                                    ↶
+                                </button>
+                            </form>
+                            {% endif %}
+                            {% endif %}
 
-                        {% if task.previous_status %}
-                        <form method="POST" action="{% url 'undo-complete-task' task.pk %}">
-                            {% csrf_token %}
-                            <button type="submit"
-                                    class="undo-button"
-                                    title="Undo completion"
-                                    aria-label="Undo completion">
-                                ↶
-                            </button>
-                        </form>
-                        {% endif %}
-                        {% endif %}
+                        </div>
+                    </article>
 
-                    </div>
-                </article>
-
-                {% endfor %}
-
-            </section>
-
-            <aside class="overdue-section">
-                <div class="overdue-heading">
-                    <div>
-                        <h2>Overdue</h2>
-                        <p>Tasks that need attention</p>
-                    </div>
-                    <span class="overdue-heading-icon"></span>
-                </div>
-
-                <div class="overdue-list">
-                    {% for task in tasks %}
-                    {% if task.due_date and task.due_date < now and task.status != "COMPLETED" %}
-                    <a href="{% url 'task-detail' task.pk %}"
-                       class="overdue-item">
-                        <span class="overdue-item-title">{{ task.title }}</span>
-                        <span class="overdue-item-date">{{ task.due_date|date:"M d" }}</span>
-                    </a>
-                    {% endif %}
                     {% endfor %}
-                </div>
-            </aside>
+
+                </section>
+
+            </div>
+                <aside class="overdue-section">
+                    <div class="overdue-heading">
+                        <div>
+                            <h2>Overdue</h2>
+                            <p>Tasks that need attention</p>
+                        </div>
+                        <span class="overdue-heading-icon"></span>
+                    </div>
+
+                    <div class="overdue-list">
+                        {% for task in tasks %}
+                        {% if task.due_date and task.due_date < now and task.status != "COMPLETED" %}
+                        <a href="{% url 'task-detail' task.pk %}"
+                           class="overdue-item">
+                            <span class="overdue-item-title">{{ task.title }}</span>
+                            <span class="overdue-item-date">{{ task.due_date|date:"M d" }}</span>
+                        </a>
+                        {% endif %}
+                        {% endfor %}
+                    </div>
+                </aside>
+
+            </div>
+
+            {% else %}
+
+            <div class="task-empty-state">
+                <div class="task-empty-icon">✓</div>
+                <h2>Your task list is clear</h2>
+                <p>You haven't added any tasks yet. Create your first task and start making progress.</p>
+                <a href="{% url 'create-task' %}" class="create-task-button">
+                    <span>+</span> Create your first task
+                </a>
+            </div>
+
+            {% endif %}
 
         </div>
-
-        {% else %}
-
-        <div class="task-empty-state">
-            <div class="task-empty-icon">✓</div>
-            <h2>Your task list is clear</h2>
-            <p>You haven't added any tasks yet. Create your first task and start making progress.</p>
-            <a href="{% url 'create-task' %}" class="create-task-button">
-                <span>+</span> Create your first task
-            </a>
-        </div>
-
-        {% endif %}
-
-    </div>
 </div>
 
 {% endblock %}

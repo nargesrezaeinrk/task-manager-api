@@ -489,11 +489,23 @@ def task_list(request):
         owner = request.user   
     ).order_by("-updated_at")
     
+    organize = request.GET.get("organize") == "true"
+
+    if organize:
+        tasks = sorted(
+            tasks,
+            key=lambda task: task.status==Task.Status.COMPLETED
+        )
+
     return render(
         request,
         "dashboard/task_list.html",
-        {"tasks": tasks},
+        {
+            "tasks": tasks,
+            "organize": organize,
+        },
     )
+
 
 def home(request):
     return render(request, 'dashboard/home.html')
